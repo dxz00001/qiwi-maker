@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "url": "https://qiwi.test/pt/models/1554321-cubo-de-teste",
+ "clickables": [
+  {
+   "tag": "button",
+   "text": "Aberto em Bambu Handy",
+   "cls": "mw-btn-main",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "label",
+   "parentCls": "download-btn-group"
+  },
+  {
+   "tag": "button",
+   "text": "",
+   "cls": "mw-btn-arrow",
+   "aria": "",
+   "role": "",
+   "haspopup": "menu",
+   "why": "sibling",
+   "parentCls": "download-btn-group"
+  },
+  {
+   "tag": "li",
+   "text": "Baixar 3MF",
+   "cls": "",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "label",
+   "parentCls": "menu open"
+  },
+  {
+   "tag": "li",
+   "text": "Baixar arquivos STL/CAD ⓘ",
+   "cls": "",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "sibling",
+   "parentCls": "menu open"
+  },
+  {
+   "tag": "div",
+   "text": "Baixar 3MF",
+   "cls": "clk",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "label",
+   "parentCls": ""
+  },
+  {
+   "tag": "div",
+   "text": "Baixar arquivos STL/CAD ⓘ",
+   "cls": "clk",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "label",
+   "parentCls": ""
+  },
+  {
+   "tag": "div",
+   "text": "Perfil QIDI Q2 0.2mm",
+   "cls": "profile-item clk",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "label",
+   "parentCls": "profile-list"
+  },
+  {
+   "tag": "div",
+   "text": "0.20mm PLA - A1",
+   "cls": "profile-item clk",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "sibling",
+   "parentCls": "profile-list"
+  },
+  {
+   "tag": "a",
+   "text": "Baixar cubo.stl",
+   "cls": "",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "label",
+   "parentCls": ""
+  },
+  {
+   "tag": "h1",
+   "text": "Cubo de teste",
+   "cls": "",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "sibling",
+   "parentCls": ""
+  },
+  {
+   "tag": "div",
+   "text": "autor-ficticio Seguir",
+   "cls": "designer-name",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "sibling",
+   "parentCls": ""
+  },
+  {
+   "tag": "div",
+   "text": "Aberto em Bambu Handy",
+   "cls": "download-btn-group",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "sibling",
+   "parentCls": ""
+  },
+  {
+   "tag": "ul",
+   "text": "Baixar 3MF Baixar arquivos STL/CAD ⓘ",
+   "cls": "menu open",
+   "aria": "",
+   "role": "menu",
+   "haspopup": "",
+   "why": "sibling",
+   "parentCls": ""
+  },
+  {
+   "tag": "h2",
+   "text": "Arquivos de Impressão (4)",
+   "cls": "",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "sibling",
+   "parentCls": ""
+  },
+  {
+   "tag": "div",
+   "text": "0.20mm PLA - A1Perfil QIDI Q2 0.2mm",
+   "cls": "profile-list",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "sibling",
+   "parentCls": ""
+  },
+  {
+   "tag": "button",
+   "text": "Baixar para fulano@example.com",
+   "cls": "",
+   "aria": "",
+   "role": "",
+   "haspopup": "",
+   "why": "label",
+   "parentCls": ""
+  }
+ ],
+ "fileLinks": [
+  {
+   "host": "files.qiwi.test",
+   "ext": "stl"
+  }
+ ],
+ "data": {
+  "next": {
+   "props": {
+    "pageProps": {
+     "design": {
+      "id": "number",
+      "title": "string",
+      "designCreator": "object",
+      "instances": "array",
+      "designExtension": "object"
+     }
+    }
+   }
+  }
+ },
+ "endpoints": [
+  "qiwi.test/api/v1/design-service/instance/1700002/f3mf"
+ ]
+}

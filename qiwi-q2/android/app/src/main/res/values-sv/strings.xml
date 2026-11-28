@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_models">Utforska</string>
+    <string name="nav_devices">Skrivare</string>
+    <string name="nav_me">Jag</string>
+    <string name="title_add_printer">Lägg till skrivare</string>
+    <string name="title_favorites">Favoriter</string>
+    <string name="title_collections">Samlingar</string>
+    <string name="title_collection">Samling</string>
+    <string name="title_history">Lokal historik</string>
+    <string name="title_settings">Inställningar</string>
+    <string name="title_about">Om och juridisk information</string>
+    <string name="action_back">Tillbaka</string>
+    <string name="action_import">Importera</string>
+    <string name="action_cancel">Avbryt</string>
+    <string name="language_title">Språk</string>
+    <string name="language_system">System</string>
+    <string name="app_name">QIWI Maker</string>
+    <string name="title_printer_detail">Skrivare</string>
+    <string name="empty_library">Ditt bibliotek har inga modeller ännu</string>
+    <string name="msg_printer_unreachable">QIDI Q2 hittades inte i nätverket. Kontrollera wifi och försök igen eller ange IP-adressen.</string>
+</resources>

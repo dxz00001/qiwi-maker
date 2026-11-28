@@ -1,0 +1,49 @@
+# QIWI slice-api — servidor pessoal de fatiamento.
+# Copie env.example para .env, preencha ORCA_VERSION/ORCA_SHA256 (e, para o celular,
+# QIWI_BIND_IP/QIWI_PUBLIC_URL) e rode:
+#   docker compose up -d --build
+#   docker compose exec slice-api python -m slice_api pair
+# NUNCA faça port-forward desta porta no roteador.
+
+services:
+  slice-api:
+    build:
+      context: .
+      args:
+        ORCA_VERSION: ${ORCA_VERSION:?defina ORCA_VERSION no .env}
+        ORCA_SHA256: ${ORCA_SHA256:?defina ORCA_SHA256 no .env (sha256 do AppImage conferido por você)}
+    image: qiwi/slice-api:0.2.0-orca${ORCA_VERSION}
+    restart: unless-stopped
+    ports:
+      # Padrão: só esta máquina. Para o celular na LAN, defina no .env QIWI_BIND_IP com o
+      # IP da LAN deste PC (ex.: 192.168.0.10) — ou 0.0.0.0 para todas as interfaces.
+      - "${QIWI_BIND_IP:-127.0.0.1}:${QIWI_PORT:-8787}:8787"
+    environment:
+      # URL que o comando "pair" mostra/coloca no QR (o container não enxerga o IP do PC).
+      QIWI_SLICER_PUBLIC_URL: ${QIWI_PUBLIC_URL:-}
+      # Perfis Q2 gerados dos perfis Qidi do Orca na inicialização (0 desliga).
+      QIWI_SLICER_AUTO_PROFILES: ${QIWI_AUTO_PROFILES:-1}
+      # mDNS não atravessa a rede bridge do Docker; só faz sentido com network_mode: host (Linux).
+      QIWI_SLICER_MDNS: ${QIWI_MDNS:-0}
+      QIWI_SLICER_MAX_UPLOAD_MB: ${QIWI_SLICER_MAX_UPLOAD_MB:-200}
+      QIWI_SLICER_WORKERS: ${QIWI_SLICER_WORKERS:-1}
+      QIWI_SLICER_JOB_TIMEOUT_S: ${QIWI_SLICER_JOB_TIMEOUT_S:-900}
+      QIWI_SLICER_JOB_TTL_S: ${QIWI_SLICER_JOB_TTL_S:-3600}
+    volumes:
+      # OPCIONAL: perfis QIDI Q2 próprios (AGPL), SOMENTE LEITURA. Vazio = só os automáticos.
+      - ./profiles:/profiles:ro
+      # Jobs, artefatos e token (0600). Apagado por TTL.
+      - slicer-data:/data
+    tmpfs:
+      # Upload em trânsito (multipart) — volume temporário em memória.
+      - /tmp:size=512m,mode=1777
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    cpus: ${QIWI_CPUS:-2.0}
+    mem_limit: ${QIWI_MEM_LIMIT:-4g}
+    pids_limit: 512
+
+volumes:
+  slicer-data:

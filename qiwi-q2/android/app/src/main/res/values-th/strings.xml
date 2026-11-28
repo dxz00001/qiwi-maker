@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_models">สำรวจ</string>
+    <string name="nav_devices">เครื่องพิมพ์</string>
+    <string name="nav_me">ฉัน</string>
+    <string name="title_add_printer">เพิ่มเครื่องพิมพ์</string>
+    <string name="title_favorites">รายการโปรด</string>
+    <string name="title_collections">คอลเลกชัน</string>
+    <string name="title_collection">คอลเลกชัน</string>
+    <string name="title_history">ประวัติในเครื่อง</string>
+    <string name="title_settings">การตั้งค่า</string>
+    <string name="title_about">เกี่ยวกับและข้อมูลทางกฎหมาย</string>
+    <string name="action_back">กลับ</string>
+    <string name="action_import">นำเข้า</string>
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="language_title">ภาษา</string>
+    <string name="language_system">ระบบ</string>
+    <string name="app_name">QIWI Maker</string>
+    <string name="title_printer_detail">เครื่องพิมพ์</string>
+    <string name="empty_library">ยังไม่มีโมเดลในคลังของคุณ</string>
+    <string name="msg_printer_unreachable">ไม่พบ QIDI Q2 บนเครือข่าย ตรวจสอบ Wi-Fi แล้วลองอีกครั้งหรือป้อนที่อยู่ IP</string>
+</resources>

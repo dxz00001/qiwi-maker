@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_models">探す</string>
+    <string name="nav_devices">プリンター</string>
+    <string name="nav_me">マイページ</string>
+    <string name="title_add_printer">プリンターを追加</string>
+    <string name="title_favorites">お気に入り</string>
+    <string name="title_collections">コレクション</string>
+    <string name="title_collection">コレクション</string>
+    <string name="title_history">ローカル履歴</string>
+    <string name="title_settings">設定</string>
+    <string name="title_about">アプリ情報と法的事項</string>
+    <string name="action_back">戻る</string>
+    <string name="action_import">インポート</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="language_title">言語</string>
+    <string name="language_system">システム</string>
+    <string name="app_name">QIWI Maker</string>
+    <string name="title_printer_detail">プリンター</string>
+    <string name="empty_library">ライブラリにはまだモデルがありません</string>
+    <string name="msg_printer_unreachable">ネットワーク上にQIDI Q2が見つかりません。Wi-Fiを確認して再試行するか、IPアドレスを入力してください。</string>
+</resources>

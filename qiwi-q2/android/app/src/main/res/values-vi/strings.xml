@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_models">Khám phá</string>
+    <string name="nav_devices">Máy in</string>
+    <string name="nav_me">Tôi</string>
+    <string name="title_add_printer">Thêm máy in</string>
+    <string name="title_favorites">Yêu thích</string>
+    <string name="title_collections">Bộ sưu tập</string>
+    <string name="title_collection">Bộ sưu tập</string>
+    <string name="title_history">Lịch sử cục bộ</string>
+    <string name="title_settings">Cài đặt</string>
+    <string name="title_about">Giới thiệu và pháp lý</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_import">Nhập</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="language_title">Ngôn ngữ</string>
+    <string name="language_system">Hệ thống</string>
+    <string name="app_name">QIWI Maker</string>
+    <string name="title_printer_detail">Máy in</string>
+    <string name="empty_library">Thư viện của bạn chưa có mô hình</string>
+    <string name="msg_printer_unreachable">Không tìm thấy QIDI Q2 trên mạng. Kiểm tra Wi-Fi và thử lại hoặc nhập địa chỉ IP.</string>
+</resources>

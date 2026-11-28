@@ -1,0 +1,95 @@
+{
+ "v": 1,
+ "site": "makerworld",
+ "url": "https://qiwi.test/pt/models/1554321-cubo-de-teste",
+ "ua": "UA-sintetico",
+ "loginVisible": true,
+ "list": {
+  "status": "done",
+  "designId": "1554321",
+  "title": "Cubo de teste",
+  "paid": false,
+  "instances": [
+   {
+    "id": "1700001",
+    "profileId": "1600001",
+    "title": "0.20mm PLA - A1",
+    "printers": [
+     "A1",
+     "P1S"
+    ],
+    "rating": 4.8,
+    "ratings": 40,
+    "downloads": 1200,
+    "prints": 900,
+    "byAuthor": true,
+    "isDefault": false,
+    "paid": false
+   },
+   {
+    "id": "1700002",
+    "profileId": "1600002",
+    "title": "Perfil QIDI Q2 0.2mm",
+    "printers": [
+     "X1 Carbon"
+    ],
+    "rating": 4.1,
+    "ratings": null,
+    "downloads": 30,
+    "prints": null,
+    "byAuthor": false,
+    "isDefault": true,
+    "paid": false
+   },
+   {
+    "id": "1700003",
+    "profileId": "1600003",
+    "title": "X1C 0.16mm detalhado",
+    "printers": [
+     "X1 Carbon"
+    ],
+    "rating": 4.9,
+    "ratings": null,
+    "downloads": 5000,
+    "prints": null,
+    "byAuthor": false,
+    "isDefault": false,
+    "paid": false
+   },
+   {
+    "id": "1700004",
+    "profileId": "1600004",
+    "title": "Perfil exclusivo",
+    "printers": [],
+    "rating": 5,
+    "ratings": null,
+    "downloads": 10,
+    "prints": null,
+    "byAuthor": false,
+    "isDefault": false,
+    "paid": true
+   }
+  ],
+  "files": [
+   {
+    "name": "cubo.stl",
+    "size": 68484,
+    "id": null
+   },
+   {
+    "name": "cubo.step",
+    "size": 20013,
+    "id": null
+   },
+   {
+    "name": "cubo_plate_1.gcode.3mf",
+    "size": 150000,
+    "id": null
+   }
+  ]
+ },
+ "link": {
+  "status": "idle"
+ },
+ "clicked": null
+}

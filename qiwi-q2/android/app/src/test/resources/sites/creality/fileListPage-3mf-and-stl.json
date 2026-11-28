@@ -1,0 +1,87 @@
+{
+ "code": 0,
+ "msg": "ok",
+ "result": {
+  "list": [
+   {
+    "id": "686a58f07e1047767c14037c",
+    "fileName": "Dragon_Multicolor4ColorPrusaSlicerXL.3mf",
+    "fileFormat": ".3mf",
+    "fileSize": 20015728,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "default",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "686a58f07e1047767c14037a"
+   },
+   {
+    "id": "686a58f07e1047767c14037f",
+    "fileName": "Dragon.stl",
+    "fileFormat": ".stl",
+    "fileSize": 65856884,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "default",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "686a58f07e1047767c14037a"
+   },
+   {
+    "id": "686c1b0997fb0b32d543382e",
+    "fileName": "Dragon_Multicolor5ColorCrealityPrintK2Plus.3mf",
+    "fileFormat": ".3mf",
+    "fileSize": 20424749,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "default",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "686a58f07e1047767c14037a"
+   },
+   {
+    "id": "686a58f07e1047767c14037e",
+    "fileName": "Dragon_Multicolor4ColorBambuStudioX1C.3mf",
+    "fileFormat": ".3mf",
+    "fileSize": 20860515,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "default",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "686a58f07e1047767c14037a"
+   },
+   {
+    "id": "686a58f07e1047767c14037d",
+    "fileName": "Dragon_Multicolor5ColorBambuStudioX1C.3mf",
+    "fileFormat": ".3mf",
+    "fileSize": 20869166,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "default",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "686a58f07e1047767c14037a"
+   },
+   {
+    "id": "686a58f07e1047767c14037b",
+    "fileName": "Dragon_Multicolor5ColorPrusaSlicerXL.3mf",
+    "fileFormat": ".3mf",
+    "fileSize": 20017202,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "default",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "686a58f07e1047767c14037a"
+   }
+  ],
+  "count": 6
+ }
+}

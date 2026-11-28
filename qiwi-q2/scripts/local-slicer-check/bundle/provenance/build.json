@@ -1,0 +1,31 @@
+{
+  "kiriVersion": "4.7.0",
+  "kiriCommit": "d138275bbe9d4e4030d8cb8b2dcf66607da9295a",
+  "esbuild": "0.25.5",
+  "node": "24.22.1",
+  "npm": "11.9.0",
+  "packageLockSha256": "b7597b38d16fec9fcbcabdf23818e11e2bbbaa8a1432ad97a0a2f0503dbe7628",
+  "verification": "Two independent builds match all output bundle/wasm bytes. Workers and WASM unchanged from preceding distribution. MD5 parity against preceding shipped function including all 65536 UTF-16 code units.",
+  "outputs": {
+    "kiri/kiri-eng.js": {
+      "sha256": "511355edc71de642788c6844ea7b2843b19a7bd2c631a528de3a63262581bedd",
+      "bytes": 2315325,
+      "changed": true
+    },
+    "kiri/kiri-work.js": {
+      "sha256": "030ace7dc5f48fac82385d053e669eba2bd9f3830c96899b460312614fc784c4",
+      "bytes": 2464245,
+      "changed": false
+    },
+    "kiri/kiri-pool.js": {
+      "sha256": "531edca9657c030b775ca9996960ed9fa36fb6b6046c9fe4db4c64df1068a4c7",
+      "bytes": 1331052,
+      "changed": false
+    },
+    "wasm/manifold.wasm": {
+      "sha256": "73e3b419ad31294f6b1cc478173944e50efc4a34bfdeeff0107bdfc12975f11c",
+      "bytes": 541470,
+      "changed": false
+    }
+  }
+}

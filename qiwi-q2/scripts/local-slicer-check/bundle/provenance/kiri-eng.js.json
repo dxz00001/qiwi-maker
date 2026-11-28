@@ -1,0 +1,3012 @@
+{
+  "inputs": {
+    "src/add/array.js": {
+      "bytes": 5939,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/add/class.js": {
+      "bytes": 3596,
+      "imports": [
+        {
+          "path": "src/add/array.js",
+          "kind": "import-statement",
+          "original": "./array.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/ext/three.js": {
+      "bytes": 1979412,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/add/three.js": {
+      "bytes": 3794,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/base64-js/base64js.min.js": {
+      "bytes": 2192,
+      "imports": [
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "cjs"
+    },
+    "src/kiri/app/alerts.js": {
+      "bytes": 2492,
+      "imports": [
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/moto/webui.js": {
+      "bytes": 4112,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/conf/defaults.js": {
+      "bytes": 35330,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/geo/line.js": {
+      "bytes": 3000,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/geo/slope.js": {
+      "bytes": 5478,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/point.js": {
+      "bytes": 30378,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        },
+        {
+          "path": "src/geo/line.js",
+          "kind": "import-statement",
+          "original": "./line.js"
+        },
+        {
+          "path": "src/geo/slope.js",
+          "kind": "import-statement",
+          "original": "./slope.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/earcut/src/earcut.js": {
+      "bytes": 43137,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/geo/base.js": {
+      "bytes": 22814,
+      "imports": [
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "./point.js"
+        },
+        {
+          "path": "node_modules/earcut/src/earcut.js",
+          "kind": "import-statement",
+          "original": "../ext/earcut.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/paths.js": {
+      "bytes": 27309,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "./point.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "./polygon.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/ext/clip2.js": {
+      "bytes": 203795,
+      "imports": []
+    },
+    "src/ext/clip2.esm.js": {
+      "bytes": 210,
+      "imports": [
+        {
+          "path": "src/ext/clip2.js",
+          "kind": "import-statement",
+          "original": "./clip2.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/bounds.js": {
+      "bytes": 6681,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "./point.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/polygons.js": {
+      "bytes": 39242,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "./point.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "./polygon.js"
+        },
+        {
+          "path": "src/geo/slope.js",
+          "kind": "import-statement",
+          "original": "./slope.js"
+        },
+        {
+          "path": "src/geo/paths.js",
+          "kind": "import-statement",
+          "original": "./paths.js"
+        },
+        {
+          "path": "src/ext/clip2.esm.js",
+          "kind": "import-statement",
+          "original": "../ext/clip2.esm.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/poly/geo.js": {
+      "bytes": 9032,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../base.js"
+        },
+        {
+          "path": "src/geo/paths.js",
+          "kind": "import-statement",
+          "original": "../paths.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../polygon.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/poly/arcs.js": {
+      "bytes": 10019,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../base.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../point.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/poly/mesh.js": {
+      "bytes": 8608,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../base.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../polygons.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/poly/path.js": {
+      "bytes": 12263,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../base.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../point.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../polygon.js"
+        },
+        {
+          "path": "src/geo/slope.js",
+          "kind": "import-statement",
+          "original": "../slope.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../polygons.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/polygon.js": {
+      "bytes": 48777,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        },
+        {
+          "path": "src/geo/paths.js",
+          "kind": "import-statement",
+          "original": "./paths.js"
+        },
+        {
+          "path": "src/ext/clip2.esm.js",
+          "kind": "import-statement",
+          "original": "../ext/clip2.esm.js"
+        },
+        {
+          "path": "src/geo/bounds.js",
+          "kind": "import-statement",
+          "original": "./bounds.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "./point.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "./polygons.js"
+        },
+        {
+          "path": "src/geo/poly/geo.js",
+          "kind": "import-statement",
+          "original": "./poly/geo.js"
+        },
+        {
+          "path": "src/geo/poly/arcs.js",
+          "kind": "import-statement",
+          "original": "./poly/arcs.js"
+        },
+        {
+          "path": "src/geo/poly/mesh.js",
+          "kind": "import-statement",
+          "original": "./poly/mesh.js"
+        },
+        {
+          "path": "src/geo/poly/path.js",
+          "kind": "import-statement",
+          "original": "./poly/path.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/layers.js": {
+      "bytes": 13404,
+      "imports": [
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../../geo/polygon.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../../geo/polygons.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/core/slice.js": {
+      "bytes": 7492,
+      "imports": [
+        {
+          "path": "src/kiri/app/layers.js",
+          "kind": "import-statement",
+          "original": "../app/layers.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../../geo/point.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../../geo/polygons.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/moto/broker.js": {
+      "bytes": 4839,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/moto/client.js": {
+      "bytes": 7354,
+      "imports": [
+        {
+          "path": "src/moto/broker.js",
+          "kind": "import-statement",
+          "original": "./broker.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/moto/orbit.js": {
+      "bytes": 27986,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/moto/trackball.js": {
+      "bytes": 14552,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/moto/text3d.js": {
+      "bytes": 8088,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@tweenjs/tween.js/src/Tween.js": {
+      "bytes": 15342,
+      "imports": [],
+      "format": "cjs"
+    },
+    "src/moto/space.js": {
+      "bytes": 70408,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/moto/orbit.js",
+          "kind": "import-statement",
+          "original": "./orbit.js"
+        },
+        {
+          "path": "src/moto/trackball.js",
+          "kind": "import-statement",
+          "original": "./trackball.js"
+        },
+        {
+          "path": "src/moto/text3d.js",
+          "kind": "import-statement",
+          "original": "./text3d.js"
+        },
+        {
+          "path": "node_modules/@tweenjs/tween.js/src/Tween.js",
+          "kind": "import-statement",
+          "original": "../ext/tween.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/object.js": {
+      "bytes": 4353,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/mesh/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/moto/broker.js",
+          "kind": "import-statement",
+          "original": "../moto/broker.js"
+        },
+        {
+          "path": "src/moto/client.js",
+          "kind": "import-statement",
+          "original": "../moto/client.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../moto/space.js"
+        },
+        {
+          "path": "src/mesh/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/model.js": {
+      "bytes": 26740,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/moto/client.js",
+          "kind": "import-statement",
+          "original": "../moto/client.js"
+        },
+        {
+          "path": "src/mesh/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/mesh/object.js",
+          "kind": "import-statement",
+          "original": "./object.js"
+        },
+        {
+          "path": "src/mesh/model.js",
+          "kind": "import-statement",
+          "original": "./model.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../geo/polygon.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../geo/polygons.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../moto/space.js"
+        },
+        {
+          "path": "src/mesh/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/sketch.js": {
+      "bytes": 22289,
+      "imports": [
+        {
+          "path": "src/moto/client.js",
+          "kind": "import-statement",
+          "original": "../moto/client.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../moto/space.js"
+        },
+        {
+          "path": "src/moto/broker.js",
+          "kind": "import-statement",
+          "original": "../moto/broker.js"
+        },
+        {
+          "path": "src/mesh/object.js",
+          "kind": "import-statement",
+          "original": "./object.js"
+        },
+        {
+          "path": "src/mesh/model.js",
+          "kind": "import-statement",
+          "original": "./model.js"
+        },
+        {
+          "path": "src/mesh/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        },
+        {
+          "path": "src/mesh/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../geo/polygon.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../geo/polygons.js"
+        },
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/history.js": {
+      "bytes": 3892,
+      "imports": [
+        {
+          "path": "src/moto/broker.js",
+          "kind": "import-statement",
+          "original": "../moto/broker.js"
+        },
+        {
+          "path": "src/mesh/sketch.js",
+          "kind": "import-statement",
+          "original": "./sketch.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/handles.js": {
+      "bytes": 9937,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/moto/broker.js",
+          "kind": "import-statement",
+          "original": "../moto/broker.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../moto/space.js"
+        },
+        {
+          "path": "src/mesh/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/mesh/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/edges.js": {
+      "bytes": 6925,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../moto/space.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../geo/point.js"
+        },
+        {
+          "path": "src/mesh/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/moto/license.js": {
+      "bytes": 365,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/mesh/group.js": {
+      "bytes": 4696,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/moto/license.js",
+          "kind": "import-statement",
+          "original": "../moto/license.js"
+        },
+        {
+          "path": "src/moto/broker.js",
+          "kind": "import-statement",
+          "original": "../moto/broker.js"
+        },
+        {
+          "path": "src/moto/client.js",
+          "kind": "import-statement",
+          "original": "../moto/client.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../moto/space.js"
+        },
+        {
+          "path": "src/mesh/object.js",
+          "kind": "import-statement",
+          "original": "./object.js"
+        },
+        {
+          "path": "src/mesh/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/mesh/model.js",
+          "kind": "import-statement",
+          "original": "./model.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/script.js": {
+      "bytes": 1647,
+      "imports": [
+        {
+          "path": "src/mesh/api.js",
+          "kind": "import-statement",
+          "original": "../mesh/api.js"
+        },
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../moto/webui.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/api.js": {
+      "bytes": 56615,
+      "imports": [
+        {
+          "path": "src/moto/broker.js",
+          "kind": "import-statement",
+          "original": "../moto/broker.js"
+        },
+        {
+          "path": "src/mesh/history.js",
+          "kind": "import-statement",
+          "original": "./history.js"
+        },
+        {
+          "path": "src/moto/client.js",
+          "kind": "import-statement",
+          "original": "../moto/client.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../moto/space.js"
+        },
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../geo/base.js"
+        },
+        {
+          "path": "src/mesh/handles.js",
+          "kind": "import-statement",
+          "original": "./handles.js"
+        },
+        {
+          "path": "src/mesh/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        },
+        {
+          "path": "src/mesh/edges.js",
+          "kind": "import-statement",
+          "original": "./edges.js"
+        },
+        {
+          "path": "src/mesh/group.js",
+          "kind": "import-statement",
+          "original": "./group.js"
+        },
+        {
+          "path": "src/mesh/model.js",
+          "kind": "import-statement",
+          "original": "./model.js"
+        },
+        {
+          "path": "src/mesh/sketch.js",
+          "kind": "import-statement",
+          "original": "./sketch.js"
+        },
+        {
+          "path": "src/mesh/script.js",
+          "kind": "import-statement",
+          "original": "./script.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../geo/polygon.js"
+        },
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../moto/webui.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/util.js": {
+      "bytes": 9424,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/mesh/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/geom.js": {
+      "bytes": 2799,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/mesh/tool.js": {
+      "bytes": 35769,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/mesh/geom.js",
+          "kind": "import-statement",
+          "original": "./geom.js"
+        },
+        {
+          "path": "node_modules/earcut/src/earcut.js",
+          "kind": "import-statement",
+          "original": "../ext/earcut.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/points.js": {
+      "bytes": 4118,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../geo/point.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/slicer.js": {
+      "bytes": 31422,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        },
+        {
+          "path": "src/geo/line.js",
+          "kind": "import-statement",
+          "original": "./line.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../geo/polygon.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../geo/polygons.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../geo/point.js"
+        },
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../geo/base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/core/widget.js": {
+      "bytes": 30723,
+      "imports": [
+        {
+          "path": "src/kiri/core/codec.js",
+          "kind": "import-statement",
+          "original": "../core/codec.js"
+        },
+        {
+          "path": "src/mesh/util.js",
+          "kind": "import-statement",
+          "original": "../../mesh/util.js"
+        },
+        {
+          "path": "src/mesh/tool.js",
+          "kind": "import-statement",
+          "original": "../../mesh/tool.js"
+        },
+        {
+          "path": "src/geo/points.js",
+          "kind": "import-statement",
+          "original": "../../geo/points.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../../geo/point.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../../geo/polygon.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../../geo/polygons.js"
+        },
+        {
+          "path": "src/geo/slicer.js",
+          "kind": "import-statement",
+          "original": "../../geo/slicer.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/core/codec.js": {
+      "bytes": 13077,
+      "imports": [
+        {
+          "path": "src/kiri/app/layers.js",
+          "kind": "import-statement",
+          "original": "../app/layers.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../../geo/point.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../../geo/polygon.js"
+        },
+        {
+          "path": "src/kiri/core/slice.js",
+          "kind": "import-statement",
+          "original": "./slice.js"
+        },
+        {
+          "path": "src/kiri/core/widget.js",
+          "kind": "import-statement",
+          "original": "./widget.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/consts.js": {
+      "bytes": 3891,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/data/local.js": {
+      "bytes": 876,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/moto/ajax.js": {
+      "bytes": 2042,
+      "imports": [
+        {
+          "path": "src/data/local.js",
+          "kind": "import-statement",
+          "original": "../data/local.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/core/utils.js": {
+      "bytes": 2916,
+      "imports": [
+        {
+          "path": "src/moto/ajax.js",
+          "kind": "import-statement",
+          "original": "../../moto/ajax.js"
+        },
+        {
+          "path": "src/data/local.js",
+          "kind": "import-statement",
+          "original": "../../data/local.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/color/base.js": {
+      "bytes": 1605,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/color/fdm.js": {
+      "bytes": 978,
+      "imports": [
+        {
+          "path": "src/kiri/app/color/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/color/cam.js": {
+      "bytes": 1417,
+      "imports": [
+        {
+          "path": "src/kiri/app/color/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/color/sla.js": {
+      "bytes": 538,
+      "imports": [
+        {
+          "path": "src/kiri/app/color/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/color/laser.js": {
+      "bytes": 793,
+      "imports": [
+        {
+          "path": "src/kiri/app/color/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/color/schemes.js": {
+      "bytes": 4509,
+      "imports": [
+        {
+          "path": "src/kiri/app/color/fdm.js",
+          "kind": "import-statement",
+          "original": "./fdm.js"
+        },
+        {
+          "path": "src/kiri/app/color/cam.js",
+          "kind": "import-statement",
+          "original": "./cam.js"
+        },
+        {
+          "path": "src/kiri/app/color/sla.js",
+          "kind": "import-statement",
+          "original": "./sla.js"
+        },
+        {
+          "path": "src/kiri/app/color/laser.js",
+          "kind": "import-statement",
+          "original": "./laser.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/state/visual.js": {
+      "bytes": 6500,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/widget.js": {
+      "bytes": 12135,
+      "imports": [
+        {
+          "path": "src/kiri/core/widget.js",
+          "kind": "import-statement",
+          "original": "../core/widget.js"
+        },
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../../geo/base.js"
+        },
+        {
+          "path": "src/kiri/core/utils.js",
+          "kind": "import-statement",
+          "original": "../core/utils.js"
+        },
+        {
+          "path": "src/kiri/app/color/schemes.js",
+          "kind": "import-statement",
+          "original": "./color/schemes.js"
+        },
+        {
+          "path": "src/kiri/app/state/visual.js",
+          "kind": "import-statement",
+          "original": "./state/visual.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/ext/jszip-esm.js": {
+      "bytes": 283462,
+      "imports": [
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/conf/manager.js": {
+      "bytes": 27561,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "../api.js"
+        },
+        {
+          "path": "src/kiri/app/conf/defaults.js",
+          "kind": "import-statement",
+          "original": "./defaults.js"
+        },
+        {
+          "path": "src/kiri/core/codec.js",
+          "kind": "import-statement",
+          "original": "../../core/codec.js"
+        },
+        {
+          "path": "src/kiri/app/consts.js",
+          "kind": "import-statement",
+          "original": "../consts.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../../../moto/space.js"
+        },
+        {
+          "path": "src/data/local.js",
+          "kind": "import-statement",
+          "original": "../../../data/local.js"
+        },
+        {
+          "path": "src/kiri/app/widget.js",
+          "kind": "import-statement",
+          "original": "../widget.js"
+        },
+        {
+          "path": "src/kiri/core/utils.js",
+          "kind": "import-statement",
+          "original": "../../core/utils.js"
+        },
+        {
+          "path": "src/moto/license.js",
+          "kind": "import-statement",
+          "original": "../../../moto/license.js"
+        },
+        {
+          "path": "src/ext/jszip-esm.js",
+          "kind": "import-statement",
+          "original": "../../../ext/jszip-esm.js"
+        },
+        {
+          "path": "src/kiri/app/color/schemes.js",
+          "kind": "import-statement",
+          "original": "../color/schemes.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/stack.js": {
+      "bytes": 10145,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/stacks.js": {
+      "bytes": 4331,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/kiri/app/stack.js",
+          "kind": "import-statement",
+          "original": "./stack.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/ext/quickjs.js": {
+      "bytes": 606370,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/moto/quickjs.js": {
+      "bytes": 7574,
+      "imports": [
+        {
+          "path": "src/ext/quickjs.js",
+          "kind": "import-statement",
+          "original": "../ext/quickjs.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/core/print.js": {
+      "bytes": 30346,
+      "imports": [
+        {
+          "path": "src/geo/paths.js",
+          "kind": "import-statement",
+          "original": "../../geo/paths.js"
+        },
+        {
+          "path": "src/moto/quickjs.js",
+          "kind": "import-statement",
+          "original": "../../moto/quickjs.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../../geo/point.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../../geo/polygon.js"
+        },
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../../geo/base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/workers.js": {
+      "bytes": 9881,
+      "imports": [
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/kiri/core/utils.js",
+          "kind": "import-statement",
+          "original": "../core/utils.js"
+        },
+        {
+          "path": "src/kiri/core/codec.js",
+          "kind": "import-statement",
+          "original": "../core/codec.js"
+        },
+        {
+          "path": "src/kiri/app/widget.js",
+          "kind": "import-statement",
+          "original": "./widget.js"
+        },
+        {
+          "path": "src/kiri/core/print.js",
+          "kind": "import-statement",
+          "original": "../core/print.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/mode/sla/core/formats.js": {
+      "bytes": 5658,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/pack/kiri-devs.js": {
+      "bytes": 95,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/devices.js": {
+      "bytes": 13577,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/kiri/app/conf/defaults.js",
+          "kind": "import-statement",
+          "original": "./conf/defaults.js"
+        },
+        {
+          "path": "src/kiri/mode/sla/core/formats.js",
+          "kind": "import-statement",
+          "original": "../mode/sla/core/formats.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../../moto/space.js"
+        },
+        {
+          "path": "src/pack/kiri-devs.js",
+          "kind": "import-statement",
+          "original": "../../pack/kiri-devs.js"
+        },
+        {
+          "path": "src/kiri/app/conf/manager.js",
+          "kind": "import-statement",
+          "original": "./conf/manager.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/pack.js": {
+      "bytes": 3661,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/core/render.js": {
+      "bytes": 15912,
+      "imports": [
+        {
+          "path": "src/kiri/app/layers.js",
+          "kind": "import-statement",
+          "original": "../app/layers.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../../geo/point.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../../geo/polygon.js"
+        },
+        {
+          "path": "src/geo/slope.js",
+          "kind": "import-statement",
+          "original": "../../geo/slope.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/load/obj.js": {
+      "bytes": 2921,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../geo/base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/mode/laser/init-work.js": {
+      "bytes": 28795,
+      "imports": [
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../../../geo/base.js"
+        },
+        {
+          "path": "src/kiri/app/pack.js",
+          "kind": "import-statement",
+          "original": "../../app/pack.js"
+        },
+        {
+          "path": "src/geo/bounds.js",
+          "kind": "import-statement",
+          "original": "../../../geo/bounds.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../../../geo/point.js"
+        },
+        {
+          "path": "src/kiri/core/print.js",
+          "kind": "import-statement",
+          "original": "../../core/print.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../../../geo/polygons.js"
+        },
+        {
+          "path": "src/kiri/core/render.js",
+          "kind": "import-statement",
+          "original": "../../core/render.js"
+        },
+        {
+          "path": "src/geo/slicer.js",
+          "kind": "import-statement",
+          "original": "../../../geo/slicer.js"
+        },
+        {
+          "path": "src/kiri/core/slice.js",
+          "kind": "import-statement",
+          "original": "../../core/slice.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../../../geo/polygon.js"
+        },
+        {
+          "path": "src/load/obj.js",
+          "kind": "import-statement",
+          "original": "../../../load/obj.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/mode/sla/app/init-ui.js": {
+      "bytes": 2535,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "../../../app/api.js"
+        },
+        {
+          "path": "src/kiri/mode/sla/core/formats.js",
+          "kind": "import-statement",
+          "original": "../core/formats.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "<qiwi-build>/vendor/blueimp-md5/md5.mjs": {
+      "bytes": 11420,
+      "imports": [],
+      "format": "esm"
+    },
+    "<qiwi-build>/md5.mjs": {
+      "bytes": 1001,
+      "imports": [
+        {
+          "path": "<qiwi-build>/vendor/blueimp-md5/md5.mjs",
+          "kind": "import-statement",
+          "original": "./vendor/blueimp-md5/md5.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/export.js": {
+      "bytes": 24325,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/kiri/app/workers.js",
+          "kind": "import-statement",
+          "original": "./workers.js"
+        },
+        {
+          "path": "src/data/local.js",
+          "kind": "import-statement",
+          "original": "../../data/local.js"
+        },
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../../geo/base.js"
+        },
+        {
+          "path": "src/kiri/app/consts.js",
+          "kind": "import-statement",
+          "original": "./consts.js"
+        },
+        {
+          "path": "src/kiri/mode/laser/init-work.js",
+          "kind": "import-statement",
+          "original": "../mode/laser/init-work.js"
+        },
+        {
+          "path": "src/kiri/mode/sla/app/init-ui.js",
+          "kind": "import-statement",
+          "original": "../mode/sla/app/init-ui.js"
+        },
+        {
+          "path": "<qiwi-build>/md5.mjs",
+          "kind": "import-statement",
+          "original": "../../ext/md5.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/function.js": {
+      "bytes": 18879,
+      "imports": [
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/kiri/app/workers.js",
+          "kind": "import-statement",
+          "original": "./workers.js"
+        },
+        {
+          "path": "src/kiri/core/codec.js",
+          "kind": "import-statement",
+          "original": "../core/codec.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../../moto/space.js"
+        },
+        {
+          "path": "src/kiri/app/consts.js",
+          "kind": "import-statement",
+          "original": "./consts.js"
+        },
+        {
+          "path": "src/kiri/app/color/schemes.js",
+          "kind": "import-statement",
+          "original": "./color/schemes.js"
+        },
+        {
+          "path": "src/kiri/app/export.js",
+          "kind": "import-statement",
+          "original": "./export.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/load/stl.js": {
+      "bytes": 15153,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/selected.js": {
+      "bytes": 19218,
+      "imports": [
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../../moto/space.js"
+        },
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../../ext/three.js"
+        },
+        {
+          "path": "src/mesh/tool.js",
+          "kind": "import-statement",
+          "original": "../../mesh/tool.js"
+        },
+        {
+          "path": "src/load/obj.js",
+          "kind": "import-statement",
+          "original": "../../load/obj.js"
+        },
+        {
+          "path": "src/load/stl.js",
+          "kind": "import-statement",
+          "original": "../../load/stl.js"
+        },
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/groups.js": {
+      "bytes": 535,
+      "imports": [
+        {
+          "path": "src/kiri/app/selected.js",
+          "kind": "import-statement",
+          "original": "./selected.js"
+        },
+        {
+          "path": "src/kiri/app/widget.js",
+          "kind": "import-statement",
+          "original": "./widget.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/modal.js": {
+      "bytes": 3048,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/help.js": {
+      "bytes": 914,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/kiri/app/modal.js",
+          "kind": "import-statement",
+          "original": "./modal.js"
+        },
+        {
+          "path": "src/moto/license.js",
+          "kind": "import-statement",
+          "original": "../../moto/license.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/load/3mf.js": {
+      "bytes": 11981,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "src/ext/jszip-esm.js",
+          "kind": "import-statement",
+          "original": "../ext/jszip-esm.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/load/svg.js": {
+      "bytes": 2582,
+      "imports": [
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../geo/polygon.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../geo/point.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../geo/polygons.js"
+        },
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/load/dxf.js": {
+      "bytes": 31300,
+      "imports": [
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../geo/polygon.js"
+        },
+        {
+          "path": "src/geo/point.js",
+          "kind": "import-statement",
+          "original": "../geo/point.js"
+        },
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../geo/polygons.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/manifold-3d/manifold.js": {
+      "bytes": 82371,
+      "imports": [
+        {
+          "path": "node:module",
+          "kind": "dynamic-import",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "src/geo/csg.js": {
+      "bytes": 3735,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../ext/three.js"
+        },
+        {
+          "path": "node_modules/manifold-3d/manifold.js",
+          "kind": "import-statement",
+          "original": "../ext/manifold.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@tracespace/parser/umd/parser.js": {
+      "bytes": 61071,
+      "imports": [],
+      "format": "cjs"
+    },
+    "src/load/gbr.js": {
+      "bytes": 7251,
+      "imports": [
+        {
+          "path": "src/geo/polygons.js",
+          "kind": "import-statement",
+          "original": "../geo/polygons.js"
+        },
+        {
+          "path": "src/geo/csg.js",
+          "kind": "import-statement",
+          "original": "../geo/csg.js"
+        },
+        {
+          "path": "node_modules/@tracespace/parser/umd/parser.js",
+          "kind": "import-statement",
+          "original": "../ext/gerber.js"
+        },
+        {
+          "path": "src/geo/polygon.js",
+          "kind": "import-statement",
+          "original": "../geo/polygon.js"
+        },
+        {
+          "path": "src/geo/bounds.js",
+          "kind": "import-statement",
+          "original": "../geo/bounds.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/ext/pngjs.js": {
+      "bytes": 490842,
+      "imports": [
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "cjs"
+    },
+    "src/ext/pngjs.esm.js": {
+      "bytes": 218,
+      "imports": [
+        {
+          "path": "src/ext/pngjs.js",
+          "kind": "import-statement",
+          "original": "./pngjs.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/load/png.js": {
+      "bytes": 8785,
+      "imports": [
+        {
+          "path": "src/ext/pngjs.esm.js",
+          "kind": "import-statement",
+          "original": "../ext/pngjs.esm.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/load/file.js": {
+      "bytes": 3302,
+      "imports": [
+        {
+          "path": "src/load/stl.js",
+          "kind": "import-statement",
+          "original": "./stl.js"
+        },
+        {
+          "path": "src/load/obj.js",
+          "kind": "import-statement",
+          "original": "./obj.js"
+        },
+        {
+          "path": "src/load/3mf.js",
+          "kind": "import-statement",
+          "original": "./3mf.js"
+        },
+        {
+          "path": "src/load/svg.js",
+          "kind": "import-statement",
+          "original": "./svg.js"
+        },
+        {
+          "path": "src/load/dxf.js",
+          "kind": "import-statement",
+          "original": "./dxf.js"
+        },
+        {
+          "path": "src/load/gbr.js",
+          "kind": "import-statement",
+          "original": "./gbr.js"
+        },
+        {
+          "path": "src/load/png.js",
+          "kind": "import-statement",
+          "original": "./png.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/load/url.js": {
+      "bytes": 3408,
+      "imports": [
+        {
+          "path": "src/load/file.js",
+          "kind": "import-statement",
+          "original": "./file.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/platform.js": {
+      "bytes": 44025,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/core/utils.js",
+          "kind": "import-statement",
+          "original": "../core/utils.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/kiri/app/consts.js",
+          "kind": "import-statement",
+          "original": "./consts.js"
+        },
+        {
+          "path": "src/kiri/app/color/schemes.js",
+          "kind": "import-statement",
+          "original": "./color/schemes.js"
+        },
+        {
+          "path": "src/load/file.js",
+          "kind": "import-statement",
+          "original": "../../load/file.js"
+        },
+        {
+          "path": "src/load/url.js",
+          "kind": "import-statement",
+          "original": "../../load/url.js"
+        },
+        {
+          "path": "src/geo/bounds.js",
+          "kind": "import-statement",
+          "original": "../../geo/bounds.js"
+        },
+        {
+          "path": "src/kiri/app/pack.js",
+          "kind": "import-statement",
+          "original": "./pack.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../../moto/space.js"
+        },
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../../ext/three.js"
+        },
+        {
+          "path": "src/kiri/app/widget.js",
+          "kind": "import-statement",
+          "original": "./widget.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/image.js": {
+      "bytes": 4710,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/kiri/app/widget.js",
+          "kind": "import-statement",
+          "original": "./widget.js"
+        },
+        {
+          "path": "src/kiri/app/platform.js",
+          "kind": "import-statement",
+          "original": "./platform.js"
+        },
+        {
+          "path": "src/kiri/app/conf/manager.js",
+          "kind": "import-statement",
+          "original": "./conf/manager.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/data/index.js": {
+      "bytes": 9080,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/language.js": {
+      "bytes": 3035,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/local.js": {
+      "bytes": 1447,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/mode.js": {
+      "bytes": 4358,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/kiri/app/consts.js",
+          "kind": "import-statement",
+          "original": "./consts.js"
+        },
+        {
+          "path": "src/kiri/app/modal.js",
+          "kind": "import-statement",
+          "original": "./modal.js"
+        },
+        {
+          "path": "src/kiri/app/platform.js",
+          "kind": "import-statement",
+          "original": "./platform.js"
+        },
+        {
+          "path": "src/kiri/app/selected.js",
+          "kind": "import-statement",
+          "original": "./selected.js"
+        },
+        {
+          "path": "src/kiri/app/conf/manager.js",
+          "kind": "import-statement",
+          "original": "./conf/manager.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/files.js": {
+      "bytes": 6287,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/conf/dialog.js": {
+      "bytes": 3920,
+      "imports": [
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "../api.js"
+        },
+        {
+          "path": "src/kiri/app/modal.js",
+          "kind": "import-statement",
+          "original": "../modal.js"
+        },
+        {
+          "path": "src/kiri/app/conf/manager.js",
+          "kind": "import-statement",
+          "original": "./manager.js"
+        },
+        {
+          "path": "src/moto/license.js",
+          "kind": "import-statement",
+          "original": "../../../moto/license.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/mode/cam/core/tool.js": {
+      "bytes": 8004,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/mode/cam/app/tools.js": {
+      "bytes": 11323,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "../../../app/api.js"
+        },
+        {
+          "path": "src/kiri/app/consts.js",
+          "kind": "import-statement",
+          "original": "../../../app/consts.js"
+        },
+        {
+          "path": "src/kiri/app/conf/manager.js",
+          "kind": "import-statement",
+          "original": "../../../app/conf/manager.js"
+        },
+        {
+          "path": "src/kiri/mode/cam/core/tool.js",
+          "kind": "import-statement",
+          "original": "../core/tool.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/stats.js": {
+      "bytes": 1195,
+      "imports": [
+        {
+          "path": "src/data/local.js",
+          "kind": "import-statement",
+          "original": "../../data/local.js"
+        },
+        {
+          "path": "src/moto/broker.js",
+          "kind": "import-statement",
+          "original": "../../moto/broker.js"
+        },
+        {
+          "path": "src/kiri/core/utils.js",
+          "kind": "import-statement",
+          "original": "../core/utils.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/inputs.js": {
+      "bytes": 30186,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/view-mode.js": {
+      "bytes": 4045,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/kiri/app/consts.js",
+          "kind": "import-statement",
+          "original": "./consts.js"
+        },
+        {
+          "path": "src/kiri/app/platform.js",
+          "kind": "import-statement",
+          "original": "./platform.js"
+        },
+        {
+          "path": "src/kiri/app/selected.js",
+          "kind": "import-statement",
+          "original": "./selected.js"
+        },
+        {
+          "path": "src/kiri/app/conf/manager.js",
+          "kind": "import-statement",
+          "original": "./conf/manager.js"
+        },
+        {
+          "path": "src/kiri/app/stacks.js",
+          "kind": "import-statement",
+          "original": "./stacks.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/visuals.js": {
+      "bytes": 12866,
+      "imports": [
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/geo/base.js",
+          "kind": "import-statement",
+          "original": "../../geo/base.js"
+        },
+        {
+          "path": "src/kiri/app/consts.js",
+          "kind": "import-statement",
+          "original": "./consts.js"
+        },
+        {
+          "path": "src/kiri/app/color/schemes.js",
+          "kind": "import-statement",
+          "original": "./color/schemes.js"
+        },
+        {
+          "path": "src/kiri/app/conf/manager.js",
+          "kind": "import-statement",
+          "original": "./conf/manager.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../../moto/space.js"
+        },
+        {
+          "path": "src/kiri/app/stacks.js",
+          "kind": "import-statement",
+          "original": "./stacks.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/widgets.js": {
+      "bytes": 3279,
+      "imports": [
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "../app/api.js"
+        },
+        {
+          "path": "src/load/file.js",
+          "kind": "import-statement",
+          "original": "../../load/file.js"
+        },
+        {
+          "path": "src/kiri/app/widget.js",
+          "kind": "import-statement",
+          "original": "../app/widget.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/app/workspace.js": {
+      "bytes": 6871,
+      "imports": [
+        {
+          "path": "src/ext/three.js",
+          "kind": "import-statement",
+          "original": "../../ext/three.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/data/local.js",
+          "kind": "import-statement",
+          "original": "../../data/local.js"
+        },
+        {
+          "path": "src/kiri/app/files.js",
+          "kind": "import-statement",
+          "original": "./files.js"
+        },
+        {
+          "path": "src/kiri/app/platform.js",
+          "kind": "import-statement",
+          "original": "./platform.js"
+        },
+        {
+          "path": "src/kiri/app/selected.js",
+          "kind": "import-statement",
+          "original": "./selected.js"
+        },
+        {
+          "path": "src/kiri/app/conf/manager.js",
+          "kind": "import-statement",
+          "original": "./conf/manager.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../../moto/space.js"
+        },
+        {
+          "path": "src/kiri/core/utils.js",
+          "kind": "import-statement",
+          "original": "../core/utils.js"
+        },
+        {
+          "path": "src/kiri/app/widget.js",
+          "kind": "import-statement",
+          "original": "./widget.js"
+        },
+        {
+          "path": "src/data/index.js",
+          "kind": "import-statement",
+          "original": "../../data/index.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/moto/opfs.js": {
+      "bytes": 2873,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/kiri/app/api.js": {
+      "bytes": 10169,
+      "imports": [
+        {
+          "path": "node_modules/base64-js/base64js.min.js",
+          "kind": "import-statement",
+          "original": "../../ext/base64.js"
+        },
+        {
+          "path": "src/kiri/app/alerts.js",
+          "kind": "import-statement",
+          "original": "./alerts.js"
+        },
+        {
+          "path": "src/kiri/app/conf/manager.js",
+          "kind": "import-statement",
+          "original": "./conf/manager.js"
+        },
+        {
+          "path": "src/kiri/app/stacks.js",
+          "kind": "import-statement",
+          "original": "./stacks.js"
+        },
+        {
+          "path": "src/moto/webui.js",
+          "kind": "import-statement",
+          "original": "../../moto/webui.js"
+        },
+        {
+          "path": "src/moto/license.js",
+          "kind": "import-statement",
+          "original": "../../moto/license.js"
+        },
+        {
+          "path": "src/moto/broker.js",
+          "kind": "import-statement",
+          "original": "../../moto/broker.js"
+        },
+        {
+          "path": "src/kiri/app/workers.js",
+          "kind": "import-statement",
+          "original": "./workers.js"
+        },
+        {
+          "path": "src/kiri/app/consts.js",
+          "kind": "import-statement",
+          "original": "./consts.js"
+        },
+        {
+          "path": "src/kiri/app/devices.js",
+          "kind": "import-statement",
+          "original": "./devices.js"
+        },
+        {
+          "path": "src/kiri/app/function.js",
+          "kind": "import-statement",
+          "original": "./function.js"
+        },
+        {
+          "path": "src/kiri/app/groups.js",
+          "kind": "import-statement",
+          "original": "./groups.js"
+        },
+        {
+          "path": "src/kiri/app/help.js",
+          "kind": "import-statement",
+          "original": "./help.js"
+        },
+        {
+          "path": "src/kiri/app/image.js",
+          "kind": "import-statement",
+          "original": "./image.js"
+        },
+        {
+          "path": "src/data/index.js",
+          "kind": "import-statement",
+          "original": "../../data/index.js"
+        },
+        {
+          "path": "src/kiri/app/language.js",
+          "kind": "import-statement",
+          "original": "./language.js"
+        },
+        {
+          "path": "src/kiri/app/local.js",
+          "kind": "import-statement",
+          "original": "./local.js"
+        },
+        {
+          "path": "src/data/local.js",
+          "kind": "import-statement",
+          "original": "../../data/local.js"
+        },
+        {
+          "path": "src/kiri/app/modal.js",
+          "kind": "import-statement",
+          "original": "./modal.js"
+        },
+        {
+          "path": "src/kiri/app/mode.js",
+          "kind": "import-statement",
+          "original": "./mode.js"
+        },
+        {
+          "path": "src/kiri/app/widget.js",
+          "kind": "import-statement",
+          "original": "./widget.js"
+        },
+        {
+          "path": "src/kiri/core/utils.js",
+          "kind": "import-statement",
+          "original": "../core/utils.js"
+        },
+        {
+          "path": "src/kiri/app/files.js",
+          "kind": "import-statement",
+          "original": "./files.js"
+        },
+        {
+          "path": "src/kiri/app/platform.js",
+          "kind": "import-statement",
+          "original": "./platform.js"
+        },
+        {
+          "path": "src/kiri/app/selected.js",
+          "kind": "import-statement",
+          "original": "./selected.js"
+        },
+        {
+          "path": "src/kiri/app/conf/dialog.js",
+          "kind": "import-statement",
+          "original": "./conf/dialog.js"
+        },
+        {
+          "path": "src/kiri/app/devices.js",
+          "kind": "import-statement",
+          "original": "./devices.js"
+        },
+        {
+          "path": "src/kiri/mode/cam/app/tools.js",
+          "kind": "import-statement",
+          "original": "../mode/cam/app/tools.js"
+        },
+        {
+          "path": "src/moto/space.js",
+          "kind": "import-statement",
+          "original": "../../moto/space.js"
+        },
+        {
+          "path": "src/kiri/app/stats.js",
+          "kind": "import-statement",
+          "original": "./stats.js"
+        },
+        {
+          "path": "src/load/file.js",
+          "kind": "import-statement",
+          "original": "../../load/file.js"
+        },
+        {
+          "path": "src/kiri/app/inputs.js",
+          "kind": "import-statement",
+          "original": "./inputs.js"
+        },
+        {
+          "path": "src/kiri/mode/cam/app/tools.js",
+          "kind": "import-statement",
+          "original": "../mode/cam/app/tools.js"
+        },
+        {
+          "path": "src/kiri/app/view-mode.js",
+          "kind": "import-statement",
+          "original": "./view-mode.js"
+        },
+        {
+          "path": "src/kiri/app/visuals.js",
+          "kind": "import-statement",
+          "original": "./visuals.js"
+        },
+        {
+          "path": "src/kiri/app/widgets.js",
+          "kind": "import-statement",
+          "original": "./widgets.js"
+        },
+        {
+          "path": "src/kiri/app/workspace.js",
+          "kind": "import-statement",
+          "original": "./workspace.js"
+        },
+        {
+          "path": "src/moto/opfs.js",
+          "kind": "import-statement",
+          "original": "../../moto/opfs.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/kiri/run/engine.js": {
+      "bytes": 6001,
+      "imports": [
+        {
+          "path": "src/add/array.js",
+          "kind": "import-statement",
+          "original": "../../add/array.js"
+        },
+        {
+          "path": "src/add/class.js",
+          "kind": "import-statement",
+          "original": "../../add/class.js"
+        },
+        {
+          "path": "src/add/three.js",
+          "kind": "import-statement",
+          "original": "../../add/three.js"
+        },
+        {
+          "path": "src/kiri/app/api.js",
+          "kind": "import-statement",
+          "original": "../app/api.js"
+        },
+        {
+          "path": "src/kiri/app/conf/defaults.js",
+          "kind": "import-statement",
+          "original": "../app/conf/defaults.js"
+        },
+        {
+          "path": "src/kiri/app/workers.js",
+          "kind": "import-statement",
+          "original": "../app/workers.js"
+        },
+        {
+          "path": "src/load/file.js",
+          "kind": "import-statement",
+          "original": "../../load/file.js"
+        },
+        {
+          "path": "src/kiri/app/widget.js",
+          "kind": "import-statement",
+          "original": "../app/widget.js"
+        }
+      ],
+      "format": "esm"
+    },
+    ".qiwi-build/qiwi-kiri-entry.js": {
+      "bytes": 447,
+      "imports": [
+        {
+          "path": "src/kiri/run/engine.js",
+          "kind": "import-statement",
+          "original": "<kiri>/src/kiri/run/engine.js"
+        },
+        {
+          "path": "src/kiri/app/workers.js",
+          "kind": "import-statement",
+          "original": "<kiri>/src/kiri/app/workers.js"
+        },
+        {
+          "path": "src/moto/license.js",
+          "kind": "import-statement",
+          "original": "<kiri>/src/moto/license.js"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "../rebuilt-second/kiri/kiri-eng.js": {
+      "imports": [
+        {
+          "path": "node:module",
+          "kind": "dynamic-import",
+          "external": true
+        }
+      ],
+      "exports": [
+        "Engine",
+        "client",
+        "version"
+      ],
+      "entryPoint": ".qiwi-build/qiwi-kiri-entry.js",
+      "inputs": {
+        "node_modules/base64-js/base64js.min.js": {
+          "bytesInOutput": 2136
+        },
+        "node_modules/@tweenjs/tween.js/src/Tween.js": {
+          "bytesInOutput": 8135
+        },
+        "node_modules/@tracespace/parser/umd/parser.js": {
+          "bytesInOutput": 26256
+        },
+        "src/ext/pngjs.js": {
+          "bytesInOutput": 169711
+        },
+        "src/add/array.js": {
+          "bytesInOutput": 2993
+        },
+        "src/add/class.js": {
+          "bytesInOutput": 2012
+        },
+        "src/ext/three.js": {
+          "bytesInOutput": 853857
+        },
+        "src/add/three.js": {
+          "bytesInOutput": 2067
+        },
+        "src/kiri/app/api.js": {
+          "bytesInOutput": 3284
+        },
+        "src/kiri/app/alerts.js": {
+          "bytesInOutput": 668
+        },
+        "src/moto/webui.js": {
+          "bytesInOutput": 1824
+        },
+        "src/kiri/app/conf/defaults.js": {
+          "bytesInOutput": 15623
+        },
+        "src/geo/line.js": {
+          "bytesInOutput": 567
+        },
+        "src/geo/slope.js": {
+          "bytesInOutput": 1162
+        },
+        "src/geo/point.js": {
+          "bytesInOutput": 6078
+        },
+        "node_modules/earcut/src/earcut.js": {
+          "bytesInOutput": 7411
+        },
+        "src/geo/base.js": {
+          "bytesInOutput": 6073
+        },
+        "src/geo/paths.js": {
+          "bytesInOutput": 7461
+        },
+        "src/ext/clip2.js": {
+          "bytesInOutput": 101297
+        },
+        "src/ext/clip2.esm.js": {
+          "bytesInOutput": 23
+        },
+        "src/geo/bounds.js": {
+          "bytesInOutput": 1653
+        },
+        "src/geo/polygons.js": {
+          "bytesInOutput": 10653
+        },
+        "src/geo/poly/geo.js": {
+          "bytesInOutput": 2549
+        },
+        "src/geo/poly/arcs.js": {
+          "bytesInOutput": 2088
+        },
+        "src/geo/poly/mesh.js": {
+          "bytesInOutput": 2354
+        },
+        "src/geo/poly/path.js": {
+          "bytesInOutput": 3194
+        },
+        "src/geo/polygon.js": {
+          "bytesInOutput": 16492
+        },
+        "src/kiri/app/layers.js": {
+          "bytesInOutput": 3501
+        },
+        "src/kiri/core/slice.js": {
+          "bytesInOutput": 2485
+        },
+        "src/moto/broker.js": {
+          "bytesInOutput": 1568
+        },
+        "src/moto/client.js": {
+          "bytesInOutput": 2264
+        },
+        "src/moto/orbit.js": {
+          "bytesInOutput": 9749
+        },
+        "src/moto/trackball.js": {
+          "bytesInOutput": 7676
+        },
+        "src/moto/text3d.js": {
+          "bytesInOutput": 2304
+        },
+        "src/moto/space.js": {
+          "bytesInOutput": 26081
+        },
+        "src/mesh/object.js": {
+          "bytesInOutput": 2180
+        },
+        "src/mesh/model.js": {
+          "bytesInOutput": 11252
+        },
+        "src/mesh/sketch.js": {
+          "bytesInOutput": 9871
+        },
+        "src/mesh/history.js": {
+          "bytesInOutput": 1234
+        },
+        "src/mesh/handles.js": {
+          "bytesInOutput": 3739
+        },
+        "src/mesh/edges.js": {
+          "bytesInOutput": 2545
+        },
+        "src/moto/license.js": {
+          "bytesInOutput": 198
+        },
+        "src/mesh/group.js": {
+          "bytesInOutput": 2029
+        },
+        "src/mesh/script.js": {
+          "bytesInOutput": 812
+        },
+        "src/mesh/api.js": {
+          "bytesInOutput": 26133
+        },
+        "src/mesh/util.js": {
+          "bytesInOutput": 3829
+        },
+        "src/mesh/geom.js": {
+          "bytesInOutput": 845
+        },
+        "src/mesh/tool.js": {
+          "bytesInOutput": 9778
+        },
+        "src/geo/points.js": {
+          "bytesInOutput": 1061
+        },
+        "src/geo/slicer.js": {
+          "bytesInOutput": 8021
+        },
+        "src/kiri/core/widget.js": {
+          "bytesInOutput": 12193
+        },
+        "src/kiri/core/codec.js": {
+          "bytesInOutput": 5596
+        },
+        "src/kiri/app/consts.js": {
+          "bytesInOutput": 1772
+        },
+        "src/data/local.js": {
+          "bytesInOutput": 382
+        },
+        "src/moto/ajax.js": {
+          "bytesInOutput": 1119
+        },
+        "src/kiri/core/utils.js": {
+          "bytesInOutput": 1348
+        },
+        "src/kiri/app/color/base.js": {
+          "bytesInOutput": 516
+        },
+        "src/kiri/app/color/fdm.js": {
+          "bytesInOutput": 198
+        },
+        "src/kiri/app/color/cam.js": {
+          "bytesInOutput": 309
+        },
+        "src/kiri/app/color/sla.js": {
+          "bytesInOutput": 80
+        },
+        "src/kiri/app/color/laser.js": {
+          "bytesInOutput": 82
+        },
+        "src/kiri/app/color/schemes.js": {
+          "bytesInOutput": 952
+        },
+        "src/kiri/app/state/visual.js": {
+          "bytesInOutput": 2385
+        },
+        "src/kiri/app/widget.js": {
+          "bytesInOutput": 4447
+        },
+        "src/ext/jszip-esm.js": {
+          "bytesInOutput": 102352
+        },
+        "src/kiri/app/conf/manager.js": {
+          "bytesInOutput": 11156
+        },
+        "src/kiri/app/stack.js": {
+          "bytesInOutput": 4054
+        },
+        "src/kiri/app/stacks.js": {
+          "bytesInOutput": 1871
+        },
+        "src/ext/quickjs.js": {
+          "bytesInOutput": 555469
+        },
+        "src/moto/quickjs.js": {
+          "bytesInOutput": 2036
+        },
+        "src/kiri/core/print.js": {
+          "bytesInOutput": 9065
+        },
+        "src/kiri/app/workers.js": {
+          "bytesInOutput": 3129
+        },
+        "src/kiri/mode/sla/core/formats.js": {
+          "bytesInOutput": 3001
+        },
+        "src/pack/kiri-devs.js": {
+          "bytesInOutput": 63
+        },
+        "src/kiri/app/devices.js": {
+          "bytesInOutput": 5271
+        },
+        "src/kiri/app/pack.js": {
+          "bytesInOutput": 1377
+        },
+        "src/kiri/core/render.js": {
+          "bytesInOutput": 4852
+        },
+        "src/load/obj.js": {
+          "bytesInOutput": 1159
+        },
+        "src/kiri/mode/laser/init-work.js": {
+          "bytesInOutput": 9661
+        },
+        "src/kiri/mode/sla/app/init-ui.js": {
+          "bytesInOutput": 1164
+        },
+        "<qiwi-build>/vendor/blueimp-md5/md5.mjs": {
+          "bytesInOutput": 3324
+        },
+        "<qiwi-build>/md5.mjs": {
+          "bytesInOutput": 276
+        },
+        "src/kiri/app/export.js": {
+          "bytesInOutput": 10218
+        },
+        "src/kiri/app/function.js": {
+          "bytesInOutput": 6182
+        },
+        "src/load/stl.js": {
+          "bytesInOutput": 4169
+        },
+        "src/kiri/app/selected.js": {
+          "bytesInOutput": 7313
+        },
+        "src/kiri/app/groups.js": {
+          "bytesInOutput": 119
+        },
+        "src/kiri/app/modal.js": {
+          "bytesInOutput": 897
+        },
+        "src/kiri/app/help.js": {
+          "bytesInOutput": 267
+        },
+        "src/load/3mf.js": {
+          "bytesInOutput": 4740
+        },
+        "src/load/svg.js": {
+          "bytesInOutput": 1079
+        },
+        "src/load/dxf.js": {
+          "bytesInOutput": 10060
+        },
+        "src/load/gbr.js": {
+          "bytesInOutput": 2619
+        },
+        "node_modules/manifold-3d/manifold.js": {
+          "bytesInOutput": 48520
+        },
+        "src/geo/csg.js": {
+          "bytesInOutput": 1621
+        },
+        "src/ext/pngjs.esm.js": {
+          "bytesInOutput": 59
+        },
+        "src/load/png.js": {
+          "bytesInOutput": 2406
+        },
+        "src/load/file.js": {
+          "bytesInOutput": 1302
+        },
+        "src/load/url.js": {
+          "bytesInOutput": 1393
+        },
+        "src/kiri/app/platform.js": {
+          "bytesInOutput": 15970
+        },
+        "src/kiri/app/image.js": {
+          "bytesInOutput": 2379
+        },
+        "src/data/index.js": {
+          "bytesInOutput": 4069
+        },
+        "src/kiri/app/language.js": {
+          "bytesInOutput": 900
+        },
+        "src/kiri/app/local.js": {
+          "bytesInOutput": 606
+        },
+        "src/kiri/app/mode.js": {
+          "bytesInOutput": 1381
+        },
+        "src/kiri/app/files.js": {
+          "bytesInOutput": 1751
+        },
+        "src/kiri/app/conf/dialog.js": {
+          "bytesInOutput": 1987
+        },
+        "src/kiri/mode/cam/core/tool.js": {
+          "bytesInOutput": 2653
+        },
+        "src/kiri/mode/cam/app/tools.js": {
+          "bytesInOutput": 5117
+        },
+        "src/kiri/app/stats.js": {
+          "bytesInOutput": 498
+        },
+        "src/kiri/app/inputs.js": {
+          "bytesInOutput": 12297
+        },
+        "src/kiri/app/view-mode.js": {
+          "bytesInOutput": 1383
+        },
+        "src/kiri/app/visuals.js": {
+          "bytesInOutput": 4217
+        },
+        "src/kiri/app/widgets.js": {
+          "bytesInOutput": 1627
+        },
+        "src/kiri/app/workspace.js": {
+          "bytesInOutput": 1993
+        },
+        "src/moto/opfs.js": {
+          "bytesInOutput": 1463
+        },
+        "src/kiri/run/engine.js": {
+          "bytesInOutput": 2626
+        },
+        ".qiwi-build/qiwi-kiri-entry.js": {
+          "bytesInOutput": 0
+        }
+      },
+      "bytes": 2315325
+    }
+  }
+}

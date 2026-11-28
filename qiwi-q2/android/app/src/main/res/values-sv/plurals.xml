@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="count_spools">
+        <item quantity="one">%d spole</item>
+        <item quantity="other">%d spolar</item>
+    </plurals>
+    <plurals name="count_plates">
+        <item quantity="one">%d platta</item>
+        <item quantity="other">%d plattor</item>
+    </plurals>
+    <plurals name="count_objects">
+        <item quantity="one">%d objekt</item>
+        <item quantity="other">%d objekt</item>
+    </plurals>
+    <plurals name="count_occurrences">
+        <item quantity="one">%d händelse</item>
+        <item quantity="other">%d händelser</item>
+    </plurals>
+</resources>

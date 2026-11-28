@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_models">탐색</string>
+    <string name="nav_devices">프린터</string>
+    <string name="nav_me">내 정보</string>
+    <string name="title_add_printer">프린터 추가</string>
+    <string name="title_favorites">즐겨찾기</string>
+    <string name="title_collections">컬렉션</string>
+    <string name="title_collection">컬렉션</string>
+    <string name="title_history">로컬 기록</string>
+    <string name="title_settings">설정</string>
+    <string name="title_about">앱 정보 및 법적 고지</string>
+    <string name="action_back">뒤로</string>
+    <string name="action_import">가져오기</string>
+    <string name="action_cancel">취소</string>
+    <string name="language_title">언어</string>
+    <string name="language_system">시스템</string>
+    <string name="app_name">QIWI Maker</string>
+    <string name="title_printer_detail">프린터</string>
+    <string name="empty_library">라이브러리에 아직 모델이 없습니다</string>
+    <string name="msg_printer_unreachable">네트워크에서 QIDI Q2를 찾을 수 없습니다. Wi-Fi를 확인하고 다시 시도하거나 IP 주소를 입력하세요.</string>
+</resources>

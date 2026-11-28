@@ -1,0 +1,12 @@
+{
+  "name": "blueimp-md5",
+  "version": "2.19.0",
+  "license": "MIT",
+  "source": "https://registry.npmjs.org/blueimp-md5/-/blueimp-md5-2.19.0.tgz",
+  "repository": "https://github.com/blueimp/JavaScript-MD5/tree/v2.19.0",
+  "archiveSha256": "0fff5798c7733b21f3e4c0de69ccba12af266e0f01c3e3a41051c0e49a655512",
+  "originalPath": "package/js/md5.js",
+  "originalSha256": "5f14f0efb563db7b23efaf394339a78bced6fd5ba649f049961a65476d928af5",
+  "adaptation": "Replace outer UMD wrapper with ESM exports of rstrMD5 and rstr2hex; algorithm and attribution unchanged.",
+  "adaptedSha256": "d2879d9e36fddaf8be3cb7166b412b14d55bf2839c1181fa878a51b6cdcca070"
+}

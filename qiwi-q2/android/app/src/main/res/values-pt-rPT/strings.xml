@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_models">Explorar</string>
+    <string name="nav_devices">Impressora</string>
+    <string name="nav_me">Eu</string>
+    <string name="title_add_printer">Adicionar impressora</string>
+    <string name="title_favorites">Favoritos</string>
+    <string name="title_collections">Coleções</string>
+    <string name="title_collection">Coleção</string>
+    <string name="title_history">Histórico local</string>
+    <string name="title_settings">Definições</string>
+    <string name="title_about">Sobre e informações legais</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_import">Importar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="language_title">Idioma</string>
+    <string name="language_system">Sistema</string>
+    <string name="app_name">QIWI Maker</string>
+    <string name="title_printer_detail">Impressora</string>
+    <string name="empty_library">Ainda não há modelos na sua biblioteca</string>
+    <string name="msg_printer_unreachable">A QIDI Q2 não foi encontrada na rede. Verifique o Wi-Fi e tente novamente ou introduza o endereço IP.</string>
+</resources>

@@ -1,0 +1,298 @@
+{
+  "inputs": {
+    "node_modules/quickjs-emscripten/dist/generated/ffi.WASM_RELEASE_SYNC.js": {
+      "bytes": 5503,
+      "imports": [],
+      "format": "cjs"
+    },
+    "empty:path": {
+      "bytes": 18,
+      "imports": [],
+      "format": "esm"
+    },
+    "empty:fs": {
+      "bytes": 18,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/quickjs-emscripten/dist/generated/emscripten-module.WASM_RELEASE_SYNC.js": {
+      "bytes": 533069,
+      "imports": [
+        {
+          "path": "empty:path",
+          "kind": "require-call",
+          "original": "path"
+        },
+        {
+          "path": "empty:fs",
+          "kind": "require-call",
+          "original": "fs"
+        },
+        {
+          "path": "empty:path",
+          "kind": "require-call",
+          "original": "path"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/debug.js": {
+      "bytes": 296,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/errors.js": {
+      "bytes": 1914,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/asyncify-helpers.js": {
+      "bytes": 1818,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/lifetime.js": {
+      "bytes": 6724,
+      "imports": [
+        {
+          "path": "node_modules/quickjs-emscripten/dist/asyncify-helpers.js",
+          "kind": "require-call",
+          "original": "./asyncify-helpers"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/debug.js",
+          "kind": "require-call",
+          "original": "./debug"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/errors.js",
+          "kind": "require-call",
+          "original": "./errors"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/deferred-promise.js": {
+      "bytes": 3754,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/memory.js": {
+      "bytes": 1707,
+      "imports": [
+        {
+          "path": "node_modules/quickjs-emscripten/dist/lifetime.js",
+          "kind": "require-call",
+          "original": "./lifetime"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/types-ffi.js": {
+      "bytes": 1346,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/types.js": {
+      "bytes": 1722,
+      "imports": [
+        {
+          "path": "node_modules/quickjs-emscripten/dist/types-ffi.js",
+          "kind": "require-call",
+          "original": "./types-ffi"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/context.js": {
+      "bytes": 26158,
+      "imports": [
+        {
+          "path": "node_modules/quickjs-emscripten/dist/debug.js",
+          "kind": "require-call",
+          "original": "./debug"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/deferred-promise.js",
+          "kind": "require-call",
+          "original": "./deferred-promise"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/errors.js",
+          "kind": "require-call",
+          "original": "./errors"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/lifetime.js",
+          "kind": "require-call",
+          "original": "./lifetime"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/memory.js",
+          "kind": "require-call",
+          "original": "./memory"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/types.js",
+          "kind": "require-call",
+          "original": "./types"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/runtime.js": {
+      "bytes": 12742,
+      "imports": [
+        {
+          "path": "node_modules/quickjs-emscripten/dist/asyncify-helpers.js",
+          "kind": "require-call",
+          "original": "./asyncify-helpers"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/context.js",
+          "kind": "require-call",
+          "original": "./context"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/debug.js",
+          "kind": "require-call",
+          "original": "./debug"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/errors.js",
+          "kind": "require-call",
+          "original": "./errors"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/lifetime.js",
+          "kind": "require-call",
+          "original": "./lifetime"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/memory.js",
+          "kind": "require-call",
+          "original": "./memory"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/types.js",
+          "kind": "require-call",
+          "original": "./types"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/quickjs-emscripten/dist/module.js": {
+      "bytes": 11881,
+      "imports": [
+        {
+          "path": "node_modules/quickjs-emscripten/dist/debug.js",
+          "kind": "require-call",
+          "original": "./debug"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/errors.js",
+          "kind": "require-call",
+          "original": "./errors"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/lifetime.js",
+          "kind": "require-call",
+          "original": "./lifetime"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/runtime.js",
+          "kind": "require-call",
+          "original": "./runtime"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/types.js",
+          "kind": "require-call",
+          "original": "./types"
+        }
+      ],
+      "format": "cjs"
+    },
+    ".qiwi-build/quickjs-release-sync.js": {
+      "bytes": 973,
+      "imports": [
+        {
+          "path": "node_modules/quickjs-emscripten/dist/generated/ffi.WASM_RELEASE_SYNC.js",
+          "kind": "import-statement",
+          "original": "<kiri>/node_modules/quickjs-emscripten/dist/generated/ffi.WASM_RELEASE_SYNC.js"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/generated/emscripten-module.WASM_RELEASE_SYNC.js",
+          "kind": "import-statement",
+          "original": "<kiri>/node_modules/quickjs-emscripten/dist/generated/emscripten-module.WASM_RELEASE_SYNC.js"
+        },
+        {
+          "path": "node_modules/quickjs-emscripten/dist/module.js",
+          "kind": "import-statement",
+          "original": "<kiri>/node_modules/quickjs-emscripten/dist/module.js"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "src/ext/quickjs.js": {
+      "imports": [],
+      "exports": [
+        "default",
+        "getQuickJS"
+      ],
+      "entryPoint": ".qiwi-build/quickjs-release-sync.js",
+      "inputs": {
+        "node_modules/quickjs-emscripten/dist/generated/ffi.WASM_RELEASE_SYNC.js": {
+          "bytesInOutput": 5368
+        },
+        "empty:path": {
+          "bytesInOutput": 174
+        },
+        "empty:fs": {
+          "bytesInOutput": 160
+        },
+        "node_modules/quickjs-emscripten/dist/generated/emscripten-module.WASM_RELEASE_SYNC.js": {
+          "bytesInOutput": 536163
+        },
+        "node_modules/quickjs-emscripten/dist/debug.js": {
+          "bytesInOutput": 364
+        },
+        "node_modules/quickjs-emscripten/dist/errors.js": {
+          "bytesInOutput": 2053
+        },
+        "node_modules/quickjs-emscripten/dist/asyncify-helpers.js": {
+          "bytesInOutput": 1471
+        },
+        "node_modules/quickjs-emscripten/dist/lifetime.js": {
+          "bytesInOutput": 6268
+        },
+        "node_modules/quickjs-emscripten/dist/deferred-promise.js": {
+          "bytesInOutput": 2032
+        },
+        "node_modules/quickjs-emscripten/dist/memory.js": {
+          "bytesInOutput": 1802
+        },
+        "node_modules/quickjs-emscripten/dist/types-ffi.js": {
+          "bytesInOutput": 1444
+        },
+        "node_modules/quickjs-emscripten/dist/types.js": {
+          "bytesInOutput": 1553
+        },
+        "node_modules/quickjs-emscripten/dist/context.js": {
+          "bytesInOutput": 22978
+        },
+        "node_modules/quickjs-emscripten/dist/runtime.js": {
+          "bytesInOutput": 11430
+        },
+        "node_modules/quickjs-emscripten/dist/module.js": {
+          "bytesInOutput": 10035
+        },
+        ".qiwi-build/quickjs-release-sync.js": {
+          "bytesInOutput": 528
+        }
+      },
+      "bytes": 606370
+    }
+  }
+}

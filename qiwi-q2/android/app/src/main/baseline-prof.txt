@@ -1,0 +1,25 @@
+# Perfil base manual (profileinstaller): compila AOT o caminho das telas principais na instalação.
+# Regras com curinga cobrem a abertura do app, a navegação, Modelos, Dispositivo, Preparar e Eu.
+HSPLapp/qiwi/q2/android/MainActivity;->**(**)**
+HSPLapp/qiwi/q2/android/QiwiApp;->**(**)**
+HSPLapp/qiwi/q2/android/di/**;->**(**)**
+HSPLapp/qiwi/q2/android/ui/navigation/**;->**(**)**
+HSPLapp/qiwi/q2/android/ui/components/**;->**(**)**
+HSPLapp/qiwi/q2/android/ui/theme/**;->**(**)**
+HSPLapp/qiwi/q2/android/ui/models/**;->**(**)**
+HSPLapp/qiwi/q2/android/ui/devices/**;->**(**)**
+HSPLapp/qiwi/q2/android/ui/me/**;->**(**)**
+HSPLapp/qiwi/q2/android/ui/prepare/**;->**(**)**
+HSPLapp/qiwi/q2/android/library/**;->**(**)**
+HSPLapp/qiwi/q2/android/catalog/**;->**(**)**
+HSPLapp/qiwi/q2/android/printer/**;->**(**)**
+HSPLapp/qiwi/q2/android/data/**;->**(**)**
+HSPLandroidx/compose/runtime/**;->**(**)**
+HSPLandroidx/compose/ui/**;->**(**)**
+HSPLandroidx/compose/foundation/**;->**(**)**
+HSPLandroidx/compose/material3/**;->**(**)**
+HSPLandroidx/compose/animation/**;->**(**)**
+HSPLandroidx/navigation/**;->**(**)**
+HSPLandroidx/lifecycle/**;->**(**)**
+Lapp/qiwi/q2/android/**;
+Landroidx/compose/**;

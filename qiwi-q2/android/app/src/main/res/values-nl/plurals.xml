@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="count_spools">
+        <item quantity="one">%d spoel</item>
+        <item quantity="other">%d spoelen</item>
+    </plurals>
+    <plurals name="count_plates">
+        <item quantity="one">%d plaat</item>
+        <item quantity="other">%d platen</item>
+    </plurals>
+    <plurals name="count_objects">
+        <item quantity="one">%d object</item>
+        <item quantity="other">%d objecten</item>
+    </plurals>
+    <plurals name="count_occurrences">
+        <item quantity="one">%d gebeurtenis</item>
+        <item quantity="other">%d gebeurtenissen</item>
+    </plurals>
+</resources>

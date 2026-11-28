@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_models">Ontdekken</string>
+    <string name="nav_devices">Printer</string>
+    <string name="nav_me">Ik</string>
+    <string name="title_add_printer">Printer toevoegen</string>
+    <string name="title_favorites">Favorieten</string>
+    <string name="title_collections">Verzamelingen</string>
+    <string name="title_collection">Verzameling</string>
+    <string name="title_history">Lokale geschiedenis</string>
+    <string name="title_settings">Instellingen</string>
+    <string name="title_about">Over en juridische informatie</string>
+    <string name="action_back">Terug</string>
+    <string name="action_import">Importeren</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="language_title">Taal</string>
+    <string name="language_system">Systeem</string>
+    <string name="app_name">QIWI Maker</string>
+    <string name="title_printer_detail">Printer</string>
+    <string name="empty_library">Je bibliotheek bevat nog geen modellen</string>
+    <string name="msg_printer_unreachable">QIDI Q2 is niet gevonden op het netwerk. Controleer wifi en probeer opnieuw of voer het IP-adres in.</string>
+</resources>

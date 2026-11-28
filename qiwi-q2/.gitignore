@@ -1,0 +1,23 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+*.apk
+*.aab
+# Arquivos de teste privados (vídeos, 3MF de terceiros) nunca entram no repositório
+samples/private/
+
+# Production signing material never belongs in source or artifacts.
+*.jks
+*.p12
+*.pfx
+*.keystore
+!android/app/debug.keystore
+keystore.properties
+signing.json
+release-private/
+__pycache__/
+node_modules

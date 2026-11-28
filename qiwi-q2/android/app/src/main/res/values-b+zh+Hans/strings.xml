@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_models">探索</string>
+    <string name="nav_devices">打印机</string>
+    <string name="nav_me">我</string>
+    <string name="title_add_printer">添加打印机</string>
+    <string name="title_favorites">收藏</string>
+    <string name="title_collections">收藏集</string>
+    <string name="title_collection">收藏集</string>
+    <string name="title_history">本地历史</string>
+    <string name="title_settings">设置</string>
+    <string name="title_about">关于与法律信息</string>
+    <string name="action_back">返回</string>
+    <string name="action_import">导入</string>
+    <string name="action_cancel">取消</string>
+    <string name="language_title">语言</string>
+    <string name="language_system">系统</string>
+    <string name="app_name">QIWI Maker</string>
+    <string name="title_printer_detail">打印机</string>
+    <string name="empty_library">你的模型库中还没有模型</string>
+    <string name="msg_printer_unreachable">在网络上找不到 QIDI Q2。请检查 Wi-Fi 后重试，或输入 IP 地址。</string>
+</resources>

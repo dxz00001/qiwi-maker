@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="count_spools">
+        <item quantity="one">%d катушка</item>
+        <item quantity="other">%d катушек</item>
+        <item quantity="few">%d катушки</item>
+        <item quantity="many">%d катушек</item>
+    </plurals>
+    <plurals name="count_plates">
+        <item quantity="one">%d пластина</item>
+        <item quantity="other">%d пластин</item>
+        <item quantity="few">%d пластины</item>
+        <item quantity="many">%d пластин</item>
+    </plurals>
+    <plurals name="count_objects">
+        <item quantity="one">%d объект</item>
+        <item quantity="other">%d объектов</item>
+        <item quantity="few">%d объекта</item>
+        <item quantity="many">%d объектов</item>
+    </plurals>
+    <plurals name="count_occurrences">
+        <item quantity="one">%d событие</item>
+        <item quantity="other">%d событий</item>
+        <item quantity="few">%d события</item>
+        <item quantity="many">%d событий</item>
+    </plurals>
+</resources>

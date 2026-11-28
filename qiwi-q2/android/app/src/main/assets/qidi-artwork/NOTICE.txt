@@ -1,0 +1,18 @@
+QIDI Q2 product artwork
+
+Copyright: QIDI Tech / QIDIStudio contributors, as identified by the upstream project.
+License: GNU Affero General Public License, version 3 (AGPL-3.0).
+This artwork is separately licensed and is not covered by QIWI's MIT license.
+The complete upstream license accompanies this notice as LICENSE-AGPL-3.0.txt.
+
+Upstream project: https://github.com/QIDITECH/QIDIStudio
+Pinned revision: 21d47457919212b8af3f97705716c261b97be559
+Original path: resources/web/homepage3/img/printer_q2.png
+Original source: https://github.com/QIDITECH/QIDIStudio/blob/21d47457919212b8af3f97705716c261b97be559/resources/web/homepage3/img/printer_q2.png
+Original Git blob: 67493e4e9f2d6d6fc3eb6e10723f435dac654c6b
+Local preferred source: android/app/src/main/res/drawable-nodpi/qidi_q2_product.png
+
+The original PNG is included byte-for-byte, without cropping, recoloring or other modifications.
+QIWI displays it to identify a compatible QIDI Q2. Inclusion does not imply endorsement
+or affiliation with QIDI Tech. Preserve this notice, the license and access to the source
+artwork in redistributions. This notice grants no additional trademark rights.

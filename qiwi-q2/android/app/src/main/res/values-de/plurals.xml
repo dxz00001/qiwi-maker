@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="count_spools">
+        <item quantity="one">%d Spule</item>
+        <item quantity="other">%d Spulen</item>
+    </plurals>
+    <plurals name="count_plates">
+        <item quantity="one">%d Druckplatte</item>
+        <item quantity="other">%d Druckplatten</item>
+    </plurals>
+    <plurals name="count_objects">
+        <item quantity="one">%d Objekt</item>
+        <item quantity="other">%d Objekte</item>
+    </plurals>
+    <plurals name="count_occurrences">
+        <item quantity="one">%d Ereignis</item>
+        <item quantity="other">%d Ereignisse</item>
+    </plurals>
+</resources>

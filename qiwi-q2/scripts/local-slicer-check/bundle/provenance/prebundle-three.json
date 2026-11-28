@@ -1,0 +1,257 @@
+{
+  "inputs": {
+    "node_modules/three/build/three.core.js": {
+      "bytes": 1408569,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/three/build/three.module.js": {
+      "bytes": 631039,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.core.js",
+          "kind": "import-statement",
+          "original": "./three.core.js"
+        },
+        {
+          "path": "node_modules/three/build/three.core.js",
+          "kind": "import-statement",
+          "original": "./three.core.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/examples/jsm/loaders/SVGLoader.js": {
+      "bytes": 72757,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js": {
+      "bytes": 35539,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/examples/jsm/lines/LineSegmentsGeometry.js": {
+      "bytes": 6893,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/examples/jsm/lines/LineMaterial.js": {
+      "bytes": 13228,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/examples/jsm/lines/LineSegments2.js": {
+      "bytes": 11277,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/lines/LineSegmentsGeometry.js",
+          "kind": "import-statement",
+          "original": "./LineSegmentsGeometry.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/lines/LineMaterial.js",
+          "kind": "import-statement",
+          "original": "./LineMaterial.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/examples/jsm/lines/LineGeometry.js": {
+      "bytes": 3479,
+      "imports": [
+        {
+          "path": "node_modules/three/examples/jsm/lines/LineSegmentsGeometry.js",
+          "kind": "import-statement",
+          "original": "./LineSegmentsGeometry.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/examples/jsm/lines/Line2.js": {
+      "bytes": 1486,
+      "imports": [
+        {
+          "path": "node_modules/three/examples/jsm/lines/LineSegments2.js",
+          "kind": "import-statement",
+          "original": "./LineSegments2.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/lines/LineGeometry.js",
+          "kind": "import-statement",
+          "original": "./LineGeometry.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/lines/LineMaterial.js",
+          "kind": "import-statement",
+          "original": "./LineMaterial.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/examples/jsm/controls/TrackballControls.js": {
+      "bytes": 21743,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three-mesh-bvh/build/index.module.js": {
+      "bytes": 188041,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
+    "bin/webpack-three-bundle.js": {
+      "bytes": 1091,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "../node_modules/three/build/three.module.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/loaders/SVGLoader.js",
+          "kind": "import-statement",
+          "original": "../node_modules/three/examples/jsm/loaders/SVGLoader.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+          "kind": "import-statement",
+          "original": "../node_modules/three/examples/jsm/utils/BufferGeometryUtils.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/lines/Line2.js",
+          "kind": "import-statement",
+          "original": "../node_modules/three/examples/jsm/lines/Line2.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/lines/LineMaterial.js",
+          "kind": "import-statement",
+          "original": "../node_modules/three/examples/jsm/lines/LineMaterial.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/lines/LineGeometry.js",
+          "kind": "import-statement",
+          "original": "../node_modules/three/examples/jsm/lines/LineGeometry.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/lines/LineSegments2.js",
+          "kind": "import-statement",
+          "original": "../node_modules/three/examples/jsm/lines/LineSegments2.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/lines/LineSegmentsGeometry.js",
+          "kind": "import-statement",
+          "original": "../node_modules/three/examples/jsm/lines/LineSegmentsGeometry.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/controls/TrackballControls.js",
+          "kind": "import-statement",
+          "original": "../node_modules/three/examples/jsm/controls/TrackballControls.js"
+        },
+        {
+          "path": "node_modules/three-mesh-bvh/build/index.module.js",
+          "kind": "import-statement",
+          "original": "../node_modules/three-mesh-bvh/build/index.module.js"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "src/ext/three.js": {
+      "imports": [],
+      "exports": [
+        "BufferGeometryUtils",
+        "Line2",
+        "LineGeometry",
+        "LineMaterial",
+        "LineSegments2",
+        "LineSegmentsGeometry",
+        "MeshBVHLib",
+        "SVGLoader",
+        "THREE",
+        "TrackballControls"
+      ],
+      "entryPoint": "bin/webpack-three-bundle.js",
+      "inputs": {
+        "node_modules/three/build/three.module.js": {
+          "bytesInOutput": 587964
+        },
+        "node_modules/three/build/three.core.js": {
+          "bytesInOutput": 1071736
+        },
+        "node_modules/three/examples/jsm/loaders/SVGLoader.js": {
+          "bytesInOutput": 69766
+        },
+        "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js": {
+          "bytesInOutput": 28512
+        },
+        "node_modules/three/examples/jsm/lines/LineSegmentsGeometry.js": {
+          "bytesInOutput": 6189
+        },
+        "node_modules/three/examples/jsm/lines/LineMaterial.js": {
+          "bytesInOutput": 12603
+        },
+        "node_modules/three/examples/jsm/lines/LineSegments2.js": {
+          "bytesInOutput": 8832
+        },
+        "node_modules/three/examples/jsm/lines/LineGeometry.js": {
+          "bytesInOutput": 2575
+        },
+        "node_modules/three/examples/jsm/lines/Line2.js": {
+          "bytesInOutput": 411
+        },
+        "node_modules/three/examples/jsm/controls/TrackballControls.js": {
+          "bytesInOutput": 18433
+        },
+        "node_modules/three-mesh-bvh/build/index.module.js": {
+          "bytesInOutput": 171089
+        },
+        "bin/webpack-three-bundle.js": {
+          "bytesInOutput": 0
+        }
+      },
+      "bytes": 1979412
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+ "code": 0,
+ "msg": "ok",
+ "result": {
+  "list": [
+   {
+    "id": "6839d106d9bc4f366d12f49e",
+    "fileName": "vanta_275",
+    "fileFormat": ".stl",
+    "fileSize": 42354184,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "6839d106d9bc4f366d12f49c"
+   },
+   {
+    "id": "6839d106d9bc4f366d12f4a0",
+    "fileName": "vanta_179",
+    "fileFormat": ".stl",
+    "fileSize": 42354184,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "6839d106d9bc4f366d12f49c"
+   },
+   {
+    "id": "6839d106d9bc4f366d12f49f",
+    "fileName": "vanta_250",
+    "fileFormat": ".stl",
+    "fileSize": 42354184,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "6839d106d9bc4f366d12f49c"
+   }
+  ],
+  "count": 3
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "inputs": {
+    "node_modules/jszip/dist/jszip.js": {
+      "bytes": 374565,
+      "imports": [
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "cjs"
+    },
+    "bin/webpack-jszip-bundle.js": {
+      "bytes": 108,
+      "imports": [
+        {
+          "path": "node_modules/jszip/dist/jszip.js",
+          "kind": "import-statement",
+          "original": "../node_modules/jszip/dist/jszip.js"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "src/ext/jszip-esm.js": {
+      "imports": [],
+      "exports": [
+        "JSZip",
+        "default"
+      ],
+      "entryPoint": "bin/webpack-jszip-bundle.js",
+      "inputs": {
+        "node_modules/jszip/dist/jszip.js": {
+          "bytesInOutput": 281101
+        },
+        "bin/webpack-jszip-bundle.js": {
+          "bytesInOutput": 80
+        }
+      },
+      "bytes": 283462
+    }
+  }
+}

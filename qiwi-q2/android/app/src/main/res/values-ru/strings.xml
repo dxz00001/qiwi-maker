@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_models">Обзор</string>
+    <string name="nav_devices">Принтер</string>
+    <string name="nav_me">Профиль</string>
+    <string name="title_add_printer">Добавить принтер</string>
+    <string name="title_favorites">Избранное</string>
+    <string name="title_collections">Коллекции</string>
+    <string name="title_collection">Коллекция</string>
+    <string name="title_history">Локальная история</string>
+    <string name="title_settings">Настройки</string>
+    <string name="title_about">О приложении и правовая информация</string>
+    <string name="action_back">Назад</string>
+    <string name="action_import">Импорт</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="language_title">Язык</string>
+    <string name="language_system">Система</string>
+    <string name="app_name">QIWI Maker</string>
+    <string name="title_printer_detail">Принтер</string>
+    <string name="empty_library">В библиотеке пока нет моделей</string>
+    <string name="msg_printer_unreachable">QIDI Q2 не найдена в сети. Проверьте Wi-Fi и повторите попытку или введите IP-адрес.</string>
+</resources>

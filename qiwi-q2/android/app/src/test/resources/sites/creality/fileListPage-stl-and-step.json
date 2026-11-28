@@ -1,0 +1,74 @@
+{
+ "code": 0,
+ "msg": "ok",
+ "result": {
+  "list": [
+   {
+    "id": "68581c0b073141230455e22f",
+    "fileName": "Сable clip D12mm",
+    "fileFormat": ".stl",
+    "fileSize": 56584,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "68581c0b073141230455e22a"
+   },
+   {
+    "id": "68581c0b073141230455e22c",
+    "fileName": "Сable clip D8mm",
+    "fileFormat": ".stl",
+    "fileSize": 56184,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "68581c0b073141230455e22a"
+   },
+   {
+    "id": "68581c0b073141230455e22e",
+    "fileName": "Сable clip D10mm",
+    "fileFormat": ".stl",
+    "fileSize": 56284,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "68581c0b073141230455e22a"
+   },
+   {
+    "id": "68581c0b073141230455e230",
+    "fileName": "Parametric Cable clip v1",
+    "fileFormat": ".step",
+    "fileSize": 20213,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "68581c0b073141230455e22a"
+   },
+   {
+    "id": "68581c0b073141230455e22b",
+    "fileName": "Сable clip D6mm",
+    "fileFormat": ".stl",
+    "fileSize": 56084,
+    "isPay": false,
+    "price": 0,
+    "isPurchased": true,
+    "folderName": "",
+    "isBroken": false,
+    "encryptState": 3,
+    "modelId": "68581c0b073141230455e22a"
+   }
+  ],
+  "count": 5
+ }
+}

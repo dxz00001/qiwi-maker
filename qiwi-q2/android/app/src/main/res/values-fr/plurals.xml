@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="count_spools">
+        <item quantity="one">%d bobine</item>
+        <item quantity="many">%d bobines</item>
+        <item quantity="other">%d bobines</item>
+    </plurals>
+    <plurals name="count_plates">
+        <item quantity="one">%d plateau</item>
+        <item quantity="many">%d plateaux</item>
+        <item quantity="other">%d plateaux</item>
+    </plurals>
+    <plurals name="count_objects">
+        <item quantity="one">%d objet</item>
+        <item quantity="many">%d objets</item>
+        <item quantity="other">%d objets</item>
+    </plurals>
+    <plurals name="count_occurrences">
+        <item quantity="one">%d événement</item>
+        <item quantity="many">%d événements</item>
+        <item quantity="other">%d événements</item>
+    </plurals>
+</resources>

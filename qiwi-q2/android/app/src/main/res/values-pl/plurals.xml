@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="count_spools">
+        <item quantity="one">%d szpula</item>
+        <item quantity="other">%d szpul</item>
+        <item quantity="few">%d szpule</item>
+        <item quantity="many">%d szpul</item>
+    </plurals>
+    <plurals name="count_plates">
+        <item quantity="one">%d płyta</item>
+        <item quantity="other">%d płyt</item>
+        <item quantity="few">%d płyty</item>
+        <item quantity="many">%d płyt</item>
+    </plurals>
+    <plurals name="count_objects">
+        <item quantity="one">%d obiekt</item>
+        <item quantity="other">%d obiektów</item>
+        <item quantity="few">%d obiekty</item>
+        <item quantity="many">%d obiektów</item>
+    </plurals>
+    <plurals name="count_occurrences">
+        <item quantity="one">%d zdarzenie</item>
+        <item quantity="other">%d zdarzeń</item>
+        <item quantity="few">%d zdarzenia</item>
+        <item quantity="many">%d zdarzeń</item>
+    </plurals>
+</resources>

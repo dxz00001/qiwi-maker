@@ -1,0 +1,13 @@
+*.p12
+*.pfx
+*.jks
+*.keystore
+!qiwi-q2/android/app/debug.keystore
+.env
+.env.*
+*.apk
+*.aab
+local.properties
+signing.json
+keystore.properties
+release-private/

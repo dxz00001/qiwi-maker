@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+/data/
+.env
+# Perfis do usuário (AGPL, exportados do QIDI Studio/Orca) nunca entram no repositório
+/profiles/*
+!/profiles/README.md
+.ruff_cache/
+.venv-windows/

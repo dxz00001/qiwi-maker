@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_models">Felfedezés</string>
+    <string name="nav_devices">Nyomtató</string>
+    <string name="nav_me">Én</string>
+    <string name="title_add_printer">Nyomtató hozzáadása</string>
+    <string name="title_favorites">Kedvencek</string>
+    <string name="title_collections">Gyűjtemények</string>
+    <string name="title_collection">Gyűjtemény</string>
+    <string name="title_history">Helyi előzmények</string>
+    <string name="title_settings">Beállítások</string>
+    <string name="title_about">Névjegy és jogi információk</string>
+    <string name="action_back">Vissza</string>
+    <string name="action_import">Importálás</string>
+    <string name="action_cancel">Mégse</string>
+    <string name="language_title">Nyelv</string>
+    <string name="language_system">Rendszer</string>
+    <string name="app_name">QIWI Maker</string>
+    <string name="title_printer_detail">Nyomtató</string>
+    <string name="empty_library">Még nincsenek modellek a könyvtárban</string>
+    <string name="msg_printer_unreachable">A QIDI Q2 nem található a hálózaton. Ellenőrizze a Wi-Fi-t, és próbálja újra, vagy adja meg az IP-címet.</string>
+</resources>

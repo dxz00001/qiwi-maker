@@ -1,0 +1,93 @@
+{
+ "code": 0,
+ "msg": "ok",
+ "result": {
+  "count": 13,
+  "list": [
+   {
+    "id": "6839d134d9bc4f366d12f639",
+    "modelGroupId": "6839d106d9bc4f366d12f49c",
+    "size": 12086795,
+    "name": "vanta · vase",
+    "secondName": "vanta · 179",
+    "printerName": "K2 Plus",
+    "isAuth": true,
+    "isCanPrint": true,
+    "downloadCount": 3246,
+    "score": 4.714286,
+    "plateCount": 1,
+    "isModelBasedPrice": false
+   },
+   {
+    "id": "6839d106d9bc4f366d12f4a6",
+    "modelGroupId": "6839d106d9bc4f366d12f49c",
+    "size": 12097413,
+    "name": "vanta · vase",
+    "secondName": "vanta · 275",
+    "printerName": "K2 Plus",
+    "isAuth": true,
+    "isCanPrint": true,
+    "downloadCount": 1036,
+    "score": 0,
+    "plateCount": 1,
+    "isModelBasedPrice": false
+   },
+   {
+    "id": "68ca3948025356897830b5b9",
+    "modelGroupId": "6839d106d9bc4f366d12f49c",
+    "size": 12017220,
+    "name": "vanta · vase",
+    "secondName": "0.2mm layer, 3 walls, 15% infill",
+    "printerName": "K2 Pro",
+    "isAuth": false,
+    "isCanPrint": true,
+    "downloadCount": 198,
+    "score": 4.6666665,
+    "plateCount": 1,
+    "isModelBasedPrice": false
+   },
+   {
+    "id": "68f9de27a44c74d51afd5559",
+    "modelGroupId": "6839d106d9bc4f366d12f49c",
+    "size": 12019768,
+    "name": "vanta · vase",
+    "secondName": "0.2mm layer, 2 walls, 15% infill",
+    "printerName": "K2",
+    "isAuth": false,
+    "isCanPrint": true,
+    "downloadCount": 263,
+    "score": 5,
+    "plateCount": 1,
+    "isModelBasedPrice": false
+   },
+   {
+    "id": "69adbfc3dae8b5bf225e8465",
+    "modelGroupId": "6839d106d9bc4f366d12f49c",
+    "size": 36218601,
+    "name": "vanta · vase",
+    "secondName": "0.15mm layer, 2 walls, 15% infill",
+    "printerName": "K2 Pro",
+    "isAuth": false,
+    "isCanPrint": true,
+    "downloadCount": 63,
+    "score": 0,
+    "plateCount": 3,
+    "isModelBasedPrice": false
+   },
+   {
+    "id": "69764483c5078ebc1113eaeb",
+    "modelGroupId": "6839d106d9bc4f366d12f49c",
+    "size": 142667952,
+    "name": "vanta · vase",
+    "secondName": "0.2mm layer, 2 walls, 15% infill",
+    "printerName": "K1 Max",
+    "isAuth": false,
+    "isCanPrint": true,
+    "downloadCount": 69,
+    "score": 0,
+    "plateCount": 1,
+    "isModelBasedPrice": false
+   }
+  ]
+ }
+}
