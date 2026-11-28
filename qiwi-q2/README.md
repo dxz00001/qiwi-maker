@@ -2,7 +2,9 @@
 
 <img src="docs/brand/qiwi-maker.webp" alt="Logo do QIWI Maker" width="144">
 
-App Android independente para a impressora 3D **QIDI Q2**: biblioteca de modelos, importação por Compartilhar/arquivo, preparo, pré-voo de G-code e acompanhamento da impressora na rede local, sem conta do fabricante. Inspirado na ergonomia do Bambu Handy, com identidade própria.
+**Fatie modelos no Android e envie direto para a QIDI Q2.** O objetivo do QIWI Maker é reunir descoberta, download, preparo e impressão no celular, com fatiamento local para projetos compatíveis. O app pode reaproveitar a geometria de um 3MF publicado para outra impressora e preparar um arquivo para a Q2.
+
+O fatiador local é experimental e hoje trabalha com uma cor por placa. A compatibilidade depende da geometria e dos recursos usados no projeto. Para baixar modelos de catálogos externos, é preciso acesso ao site. Para imprimir, o celular precisa alcançar a Q2 na rede local.
 
 O código original usa a licença [MIT](LICENSE). Os componentes de terceiros
 mantêm suas [licenças e avisos](THIRD_PARTY_NOTICES.md). Consulte a
@@ -28,8 +30,9 @@ qiwi-q2/
 
 ## Obter o APK
 
-Os APKs assinados estão no canal oficial do projeto. [Releases do QIWI Maker](https://github.com/dxz00001/qiwi-maker/releases) A assinatura privada de distribuição é diferente da assinatura
-pública de teste usada por debug/personal. Consulte o
+Consulte as versões e os instaladores assinados na página oficial. [Releases do QIWI Maker](https://github.com/dxz00001/qiwi-maker/releases)
+
+A assinatura privada de distribuição é diferente da assinatura pública de teste usada por debug/personal. Consulte o
 [procedimento de distribuição e migração](docs/release/local-release.md).
 O build local funciona independentemente da disponibilidade do GitHub Actions.
 
@@ -42,7 +45,7 @@ Requisitos: JDK 17 e Android SDK 36 com Build Tools 35.0.0 para o app.
 ./gradlew :android:app:assembleDebug                                              # requer Android SDK
 ```
 
-Sem Android SDK o módulo do app é omitido automaticamente (ADR-013).
+Sem Android SDK, a compilação inclui apenas os módulos JVM.
 
 Para preparar a assinatura privada e executar os checks de uma distribuição:
 
