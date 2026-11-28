@@ -1,0 +1,2473 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "QIWI slice-api",
+    "summary": "Servidor pessoal de fatiamento do QIWI Maker (OrcaSlicer CLI + perfil QIDI Q2).",
+    "description": "Contrato próprio do QIWI (não é API da QIDI/Bambu/Creality). Recebe um modelo do app, fatia com OrcaSlicer CLI e devolve G-code verificável (sha256). **Nunca envia nada à impressora.** Paridade com o QIDI Studio NÃO comprovada (validatedProfiles vazio).",
+    "version": "0.2.0"
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "tags": [
+          "diagnóstico"
+        ],
+        "summary": "Saúde (sem dados sensíveis)",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pairing/exchange": {
+      "post": {
+        "tags": [
+          "pareamento"
+        ],
+        "summary": "Troca o código curto (ABCD-EFGH) ou o token do QR QIWI pelo token Bearer de longo prazo",
+        "description": "Envie o código digitado no corpo JSON `{\"code\": \"ABCD-EFGH\"}` **ou** o token do QR em `Authorization: Bearer qp_…`. Código e token são de uso único; usar um invalida o outro.",
+        "operationId": "pairing_exchange_v1_pairing_exchange_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/PairingExchangeRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairingExchangeResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/capabilities": {
+      "get": {
+        "tags": [
+          "capacidades"
+        ],
+        "summary": "Capabilities",
+        "operationId": "capabilities_v1_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Capabilities"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/slices": {
+      "post": {
+        "tags": [
+          "fatiamento"
+        ],
+        "summary": "Cria um job de fatiamento (multipart: file + manifest)",
+        "operationId": "create_slice_v1_slices_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": ".stl ou .3mf"
+                  },
+                  "manifest": {
+                    "type": "string",
+                    "description": "JSON do SliceManifest (ver components.schemas.SliceManifest)"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "file",
+                  "manifest"
+                ]
+              },
+              "encoding": {
+                "manifest": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SliceStatus"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Repetição idempotente (mesmo idempotencyKey e conteúdo)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SliceStatus"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/slices/{id}": {
+      "get": {
+        "tags": [
+          "fatiamento"
+        ],
+        "summary": "Estado do job (queued|running|cancelled|failed|completed)",
+        "operationId": "get_slice_v1_slices__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SliceStatus"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "fatiamento"
+        ],
+        "summary": "Cancela (se ativo) e apaga arquivos do job",
+        "operationId": "delete_slice_v1_slices__id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SliceStatus"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/artifacts/{id}": {
+      "get": {
+        "tags": [
+          "artefatos"
+        ],
+        "summary": "Baixa o G-code (header X-Content-SHA256)",
+        "operationId": "get_artifact_v1_artifacts__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "G-code",
+            "content": {
+              "text/x-gcode": {}
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gone"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/artifacts/{id}/thumbnail": {
+      "get": {
+        "tags": [
+          "artefatos"
+        ],
+        "summary": "Miniatura PNG da placa (header X-Content-SHA256)",
+        "operationId": "get_thumbnail_v1_artifacts__id__thumbnail_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PNG",
+            "content": {
+              "image/png": {}
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gone"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ArtifactInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "plateId": {
+            "type": "integer",
+            "title": "Plateid"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "title": "Sizebytes"
+          },
+          "isMock": {
+            "type": "boolean",
+            "title": "Ismock"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiresat"
+          },
+          "validation": {
+            "$ref": "#/components/schemas/GcodeValidation"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/ArtifactStats"
+          },
+          "thumbnail": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ThumbnailInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null quando não há miniatura (ex.: STL)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "plateId",
+          "sha256",
+          "sizeBytes",
+          "isMock",
+          "url",
+          "expiresAt",
+          "validation",
+          "stats",
+          "thumbnail"
+        ],
+        "title": "ArtifactInfo"
+      },
+      "ArtifactStats": {
+        "properties": {
+          "estimatedTimeSeconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimatedtimeseconds",
+            "description": "'estimated printing time (normal mode)' em segundos"
+          },
+          "filamentUsedG": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filamentusedg",
+            "description": "soma de todos os filamentos, em gramas"
+          },
+          "filamentUsedMm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filamentusedmm",
+            "description": "soma de todos os filamentos, em mm"
+          },
+          "layerCount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layercount"
+          },
+          "maxZHeightMm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxzheightmm",
+            "description": "altura máxima impressa (max_z_height), em mm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "estimatedTimeSeconds",
+          "filamentUsedG",
+          "filamentUsedMm",
+          "layerCount",
+          "maxZHeightMm"
+        ],
+        "title": "ArtifactStats",
+        "description": "Números lidos dos comentários do G-code (estimativas do fatiador, não medições)."
+      },
+      "AutoProfilesInfo": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "disabled",
+              "unavailable",
+              "error",
+              "pending"
+            ],
+            "title": "State"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "orcaVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orcaversion"
+          },
+          "vendor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vendor"
+          },
+          "vendorVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vendorversion"
+          },
+          "sourceSha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourcesha256",
+            "description": "sha256 dos arquivos de origem + versões (chave do cache)"
+          },
+          "generatedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generatedat"
+          },
+          "profileIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Profileids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "enabled",
+          "state",
+          "detail"
+        ],
+        "title": "AutoProfilesInfo"
+      },
+      "Capabilities": {
+        "properties": {
+          "apiVersion": {
+            "type": "string",
+            "const": "v1",
+            "title": "Apiversion"
+          },
+          "serverVersion": {
+            "type": "string",
+            "title": "Serverversion"
+          },
+          "engine": {
+            "$ref": "#/components/schemas/EngineCapability"
+          },
+          "inputFormats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Inputformats"
+          },
+          "outputFormats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Outputformats"
+          },
+          "targetPrinters": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Targetprinters"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureInfo"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/Limits"
+          },
+          "profiles": {
+            "items": {
+              "$ref": "#/components/schemas/ProfileCapability"
+            },
+            "type": "array",
+            "title": "Profiles"
+          },
+          "validatedProfiles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Validatedprofiles",
+            "description": "Vazio até haver paridade comprovada com o QIDI Studio."
+          },
+          "parityWithQidiStudio": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "verified"
+            ],
+            "title": "Paritywithqidistudio"
+          },
+          "sendsToPrinter": {
+            "type": "boolean",
+            "const": false,
+            "title": "Sendstoprinter",
+            "default": false
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "autoProfiles": {
+            "$ref": "#/components/schemas/AutoProfilesInfo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "serverVersion",
+          "engine",
+          "inputFormats",
+          "outputFormats",
+          "targetPrinters",
+          "features",
+          "limits",
+          "profiles",
+          "validatedProfiles",
+          "parityWithQidiStudio",
+          "notes",
+          "autoProfiles"
+        ],
+        "title": "Capabilities"
+      },
+      "EngineCapability": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "isMock": {
+            "type": "boolean",
+            "title": "Ismock"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "flagsVerifiedFor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flagsverifiedfor",
+            "description": "Versão do Orca cujas flags CLI foram conferidas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "isMock",
+          "available",
+          "detail",
+          "flagsVerifiedFor"
+        ],
+        "title": "EngineCapability"
+      },
+      "EngineRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "isMock": {
+            "type": "boolean",
+            "title": "Ismock"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "isMock"
+        ],
+        "title": "EngineRef"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "detail": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "FeatureInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "implemented",
+              "unverified",
+              "unsupported"
+            ],
+            "title": "Status"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "note"
+        ],
+        "title": "FeatureInfo"
+      },
+      "GcodeValidation": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "staticCheckOnly": {
+            "type": "boolean",
+            "title": "Staticcheckonly",
+            "description": "Sempre true: checagem estática não garante impressão segura."
+          },
+          "isMock": {
+            "type": "boolean",
+            "title": "Ismock"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "title": "Sizebytes"
+          },
+          "printerModel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Printermodel"
+          },
+          "generator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generator"
+          },
+          "estimatedTime": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimatedtime"
+          },
+          "filamentUsedG": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filamentusedg"
+          },
+          "layerCount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layercount"
+          },
+          "bedType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bedtype"
+          },
+          "maxNozzleTempC": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxnozzletempc"
+          },
+          "maxBedTempC": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxbedtempc"
+          },
+          "hasPrintStart": {
+            "type": "boolean",
+            "title": "Hasprintstart"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationIssue"
+            },
+            "type": "array",
+            "title": "Issues"
+          },
+          "estimatedTimeSeconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimatedtimeseconds"
+          },
+          "filamentUsedGrams": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filamentusedgrams"
+          },
+          "filamentUsedMm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filamentusedmm"
+          },
+          "maxZHeightMm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxzheightmm"
+          },
+          "toolChanges": {
+            "type": "integer",
+            "title": "Toolchanges",
+            "description": "comandos T1+ fora de comentário (trocas de filamento)",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok",
+          "staticCheckOnly",
+          "isMock",
+          "sha256",
+          "sizeBytes",
+          "printerModel",
+          "generator",
+          "estimatedTime",
+          "filamentUsedG",
+          "layerCount",
+          "bedType",
+          "maxNozzleTempC",
+          "maxBedTempC",
+          "hasPrintStart",
+          "issues"
+        ],
+        "title": "GcodeValidation"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "apiVersion": {
+            "type": "string",
+            "const": "v1",
+            "title": "Apiversion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "apiVersion"
+        ],
+        "title": "Health"
+      },
+      "InputRef": {
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "stl",
+              "3mf"
+            ],
+            "title": "Format"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "title": "Sizebytes"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "originalName": {
+            "type": "string",
+            "title": "Originalname"
+          },
+          "triangles": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Triangles"
+          },
+          "sourcePrinterModel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceprintermodel"
+          },
+          "sourceApplication": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceapplication",
+            "description": "ex.: BambuStudio-02.06.00.51 (metadado do 3MF)"
+          },
+          "plates": {
+            "items": {
+              "$ref": "#/components/schemas/PlateRef"
+            },
+            "type": "array",
+            "title": "Plates",
+            "description": "placas declaradas no 3MF (vazio = 1 placa)"
+          },
+          "sourceFilaments": {
+            "items": {
+              "$ref": "#/components/schemas/SourceFilament"
+            },
+            "type": "array",
+            "title": "Sourcefilaments",
+            "description": "filamentos/cores do projeto"
+          },
+          "paintedSupports": {
+            "type": "boolean",
+            "title": "Paintedsupports",
+            "default": false
+          },
+          "paintedColors": {
+            "type": "boolean",
+            "title": "Paintedcolors",
+            "default": false
+          },
+          "sourceSupportsEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourcesupportsenabled",
+            "description": "enable_support do projeto 3MF original"
+          },
+          "singleColor": {
+            "type": "boolean",
+            "title": "Singlecolor",
+            "description": "true = o servidor converteu o projeto multicor para UMA cor",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "format",
+          "sizeBytes",
+          "sha256",
+          "originalName"
+        ],
+        "title": "InputRef"
+      },
+      "Limits": {
+        "properties": {
+          "maxUploadBytes": {
+            "type": "integer",
+            "title": "Maxuploadbytes"
+          },
+          "max3mfUncompressedBytes": {
+            "type": "integer",
+            "title": "Max3Mfuncompressedbytes"
+          },
+          "max3mfEntries": {
+            "type": "integer",
+            "title": "Max3Mfentries"
+          },
+          "maxStlTriangles": {
+            "type": "integer",
+            "title": "Maxstltriangles"
+          },
+          "maxConcurrentJobs": {
+            "type": "integer",
+            "title": "Maxconcurrentjobs"
+          },
+          "maxQueuedJobs": {
+            "type": "integer",
+            "title": "Maxqueuedjobs"
+          },
+          "jobTimeoutSeconds": {
+            "type": "integer",
+            "title": "Jobtimeoutseconds"
+          },
+          "artifactTtlSeconds": {
+            "type": "integer",
+            "title": "Artifactttlseconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "maxUploadBytes",
+          "max3mfUncompressedBytes",
+          "max3mfEntries",
+          "maxStlTriangles",
+          "maxConcurrentJobs",
+          "maxQueuedJobs",
+          "jobTimeoutSeconds",
+          "artifactTtlSeconds"
+        ],
+        "title": "Limits"
+      },
+      "PairingExchangeRequest": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 8,
+            "title": "Code",
+            "description": "Código curto do 'pair' (ex.: 'ABCD-EFGH'; hífen/espaço/minúsculas aceitos) ou o token qp_ do QR"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "PairingExchangeRequest"
+      },
+      "PairingExchangeResponse": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "tokenType": {
+            "type": "string",
+            "const": "Bearer",
+            "title": "Tokentype"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "tokenType"
+        ],
+        "title": "PairingExchangeResponse"
+      },
+      "PlateRef": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "PlateRef"
+      },
+      "PresetCapability": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "machine",
+              "process",
+              "filament"
+            ],
+            "title": "Kind"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "printerModel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Printermodel"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Problems"
+          },
+          "isDefault": {
+            "type": "boolean",
+            "title": "Isdefault",
+            "description": "preset usado quando o manifest não escolhe outro",
+            "default": false
+          },
+          "derived": {
+            "type": "boolean",
+            "title": "Derived",
+            "description": "true = criado pelo QIWI (ex.: Strength), não vem da QIDI/Orca",
+            "default": false
+          },
+          "nozzleDiameterMm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nozzlediametermm",
+            "description": "só machine"
+          },
+          "layerHeightMm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layerheightmm",
+            "description": "só process"
+          },
+          "supportsEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supportsenabled",
+            "description": "só process: enable_support do preset"
+          },
+          "filamentType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filamenttype",
+            "description": "só filament (PLA, PETG, ABS, ASA, TPU, PLA-CF…)"
+          },
+          "filamentVendor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filamentvendor",
+            "description": "só filament"
+          },
+          "nozzleTemp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nozzletemp",
+            "description": "só filament: temperatura do bico (°C)"
+          },
+          "nozzleTempRange": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TempRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "só filament: faixa recomendada (°C)"
+          },
+          "bedTemp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bedtemp",
+            "description": "só filament: mesa (°C) no defaultBedType do perfil"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "sha256",
+          "problems"
+        ],
+        "title": "PresetCapability"
+      },
+      "PresetRef": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "sha256"
+        ],
+        "title": "PresetRef"
+      },
+      "ProfileCapability": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "targetPrinter": {
+            "type": "string",
+            "const": "qidi-q2",
+            "title": "Targetprinter"
+          },
+          "usable": {
+            "type": "boolean",
+            "title": "Usable"
+          },
+          "validated": {
+            "type": "boolean",
+            "title": "Validated"
+          },
+          "defaultBedType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defaultbedtype"
+          },
+          "printerModels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Printermodels"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Problems"
+          },
+          "presets": {
+            "items": {
+              "$ref": "#/components/schemas/PresetCapability"
+            },
+            "type": "array",
+            "title": "Presets"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "user",
+              "auto-orca"
+            ],
+            "title": "Source",
+            "default": "user"
+          },
+          "nozzleDiameterMm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nozzlediametermm"
+          },
+          "defaultProcess": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defaultprocess"
+          },
+          "defaultFilament": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defaultfilament"
+          },
+          "qualityPresets": {
+            "$ref": "#/components/schemas/QualityPresets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "targetPrinter",
+          "usable",
+          "validated",
+          "defaultBedType",
+          "printerModels",
+          "problems",
+          "presets",
+          "qualityPresets"
+        ],
+        "title": "ProfileCapability"
+      },
+      "ProfileRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "machine": {
+            "$ref": "#/components/schemas/PresetRef"
+          },
+          "process": {
+            "$ref": "#/components/schemas/PresetRef"
+          },
+          "filaments": {
+            "items": {
+              "$ref": "#/components/schemas/PresetRef"
+            },
+            "type": "array",
+            "title": "Filaments"
+          },
+          "bedType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bedtype",
+            "description": "curr_bed_type aplicado; null = padrão do motor (Orca: Cool Plate)"
+          },
+          "validated": {
+            "type": "boolean",
+            "title": "Validated",
+            "description": "true apenas se o perfil passou paridade real com o QIDI Studio"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "auto-orca"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source",
+            "description": "user = montado em profiles/; auto-orca = gerado dos perfis Qidi do OrcaSlicer"
+          },
+          "supports": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supports",
+            "description": "modo de suporte aplicado (manifest.supports)"
+          },
+          "supportsEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supportsenabled",
+            "description": "enable_support efetivo do processo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "machine",
+          "process",
+          "filaments",
+          "bedType",
+          "validated"
+        ],
+        "title": "ProfileRef"
+      },
+      "QualityPresets": {
+        "properties": {
+          "fast": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fast"
+          },
+          "balanced": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balanced"
+          },
+          "detailed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detailed"
+          },
+          "strong": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strong"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fast",
+          "balanced",
+          "detailed",
+          "strong"
+        ],
+        "title": "QualityPresets",
+        "description": "Mapa estável qualidade -> nome do preset de processo (null = não há preset adequado)."
+      },
+      "SliceStatus": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "cancelled",
+              "failed",
+              "completed"
+            ],
+            "title": "State"
+          },
+          "progress": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Progress"
+          },
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted"
+          },
+          "createdAt": {
+            "type": "string",
+            "title": "Createdat"
+          },
+          "startedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startedat"
+          },
+          "finishedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finishedat"
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiresat"
+          },
+          "plateIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Plateids"
+          },
+          "engine": {
+            "$ref": "#/components/schemas/EngineRef"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/ProfileRef"
+          },
+          "input": {
+            "$ref": "#/components/schemas/InputRef"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorBody"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "artifacts": {
+            "items": {
+              "$ref": "#/components/schemas/ArtifactInfo"
+            },
+            "type": "array",
+            "title": "Artifacts"
+          },
+          "sentToPrinter": {
+            "type": "boolean",
+            "const": false,
+            "title": "Senttoprinter",
+            "description": "Este serviço nunca envia nada à impressora.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "state",
+          "progress",
+          "deleted",
+          "createdAt",
+          "startedAt",
+          "finishedAt",
+          "expiresAt",
+          "plateIds",
+          "engine",
+          "profile",
+          "input",
+          "warnings",
+          "error",
+          "artifacts"
+        ],
+        "title": "SliceStatus"
+      },
+      "SourceFilament": {
+        "properties": {
+          "slot": {
+            "type": "integer",
+            "title": "Slot"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "colour": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Colour"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slot",
+          "name",
+          "type",
+          "colour"
+        ],
+        "title": "SourceFilament"
+      },
+      "TempRange": {
+        "properties": {
+          "min": {
+            "type": "number",
+            "title": "Min"
+          },
+          "max": {
+            "type": "number",
+            "title": "Max"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min",
+          "max"
+        ],
+        "title": "TempRange"
+      },
+      "ThumbnailInfo": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "GET com o mesmo Bearer; resposta image/png com X-Content-SHA256"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "title": "Sizebytes"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "mediaType": {
+            "type": "string",
+            "const": "image/png",
+            "title": "Mediatype"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "gcode",
+              "input-3mf"
+            ],
+            "title": "Source",
+            "description": "gcode = bloco thumbnail do G-code; input-3mf = Metadata/plate_N.png do 3MF enviado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "sha256",
+          "sizeBytes",
+          "width",
+          "height",
+          "mediaType",
+          "source"
+        ],
+        "title": "ThumbnailInfo"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ValidationIssue": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "error",
+              "warning"
+            ],
+            "title": "Severity"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "severity",
+          "message"
+        ],
+        "title": "ValidationIssue"
+      },
+      "SliceManifest": {
+        "additionalProperties": false,
+        "description": "JSON sent in the multipart field ``manifest`` of ``POST /v1/slices``.",
+        "properties": {
+          "profileId": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+            "title": "Profileid",
+            "type": "string"
+          },
+          "targetPrinter": {
+            "const": "qidi-q2",
+            "title": "Targetprinter",
+            "type": "string"
+          },
+          "requiredFeatures": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,47}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Requiredfeatures",
+            "type": "array"
+          },
+          "plateIds": {
+            "items": {
+              "maximum": 64,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 64,
+            "title": "Plateids",
+            "type": "array"
+          },
+          "preset": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PresetSelection"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "preserveProjectProcess": {
+            "default": false,
+            "description": "Preserva parâmetros portáveis de processo do 3MF; máquina, filamento e macros continuam sendo os da QIDI Q2.",
+            "title": "Preserveprojectprocess",
+            "type": "boolean"
+          },
+          "bedType": {
+            "anyOf": [
+              {
+                "enum": [
+                  "Cool Plate",
+                  "Engineering Plate",
+                  "High Temp Plate",
+                  "Textured PEI Plate",
+                  "Textured Cool Plate",
+                  "Supertack Plate"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Tipo de placa (curr_bed_type). Omitido = padrão do perfil.",
+            "title": "Bedtype"
+          },
+          "supports": {
+            "anyOf": [
+              {
+                "enum": [
+                  "profile",
+                  "off",
+                  "auto",
+                  "painted"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Suportes: profile/omitido = como no preset Q2 (os da Qidi vêm desligados); off; auto; painted = só os suportes pintados no 3MF. Configurações de suporte do projeto 3MF NÃO são herdadas.",
+            "title": "Supports"
+          },
+          "idempotencyKey": {
+            "pattern": "^[A-Za-z0-9._:-]{8,128}$",
+            "title": "Idempotencykey",
+            "type": "string"
+          },
+          "consent": {
+            "description": "O usuário consentiu enviar o modelo a ESTE servidor (obrigatório true).",
+            "title": "Consent",
+            "type": "boolean"
+          },
+          "engineVersion": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Se informado, precisa bater.",
+            "title": "Engineversion"
+          },
+          "printerFingerprint": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Apenas registrado.",
+            "title": "Printerfingerprint"
+          }
+        },
+        "required": [
+          "profileId",
+          "targetPrinter",
+          "idempotencyKey",
+          "consent"
+        ],
+        "title": "SliceManifest",
+        "type": "object"
+      },
+      "PresetSelection": {
+        "additionalProperties": false,
+        "description": "Optional preset names inside the profile; omitted = the single/default one.",
+        "properties": {
+          "machine": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Machine"
+          },
+          "process": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Process"
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "enum": [
+                  "fast",
+                  "balanced",
+                  "detailed",
+                  "strong"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Atalho: usa qualityPresets[quality] do perfil como processo. Não combine com 'process'.",
+            "title": "Quality"
+          },
+          "filaments": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Filaments"
+          }
+        },
+        "title": "PresetSelection",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "description": "Token de pareamento QIWI (python -m slice_api pair)",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

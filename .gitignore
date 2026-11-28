@@ -2,7 +2,7 @@
 *.pfx
 *.jks
 *.keystore
-!qiwi-q2/android/app/debug.keystore
+!qiwi-maker/android/app/debug.keystore
 .env
 .env.*
 *.apk

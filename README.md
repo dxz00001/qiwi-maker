@@ -1,6 +1,6 @@
 # QIWI Maker
 
-<img src="qiwi-q2/docs/brand/qiwi-maker.webp" alt="Logo do QIWI Maker" width="144">
+<img src="qiwi-maker/docs/brand/qiwi-maker.webp" alt="Logo do QIWI Maker" width="144">
 
 **Do catálogo à QIDI Q2, direto pelo celular.**
 
@@ -17,6 +17,6 @@ O QIWI Maker é um app Android de código aberto para baixar modelos 3D, fatiar 
 O **fatiador no celular é experimental**. Ele trabalha com projetos compatíveis com o perfil da QIDI Q2. O preparo local atual é de **uma cor por placa** e pode recusar projetos com recursos como modificadores e volumes negativos. Buscar e baixar modelos de sites exige internet, e cada catálogo tem suas próprias regras de acesso.
 
 - [Versões do app](https://github.com/dxz00001/qiwi-maker/releases)
-- [Código, requisitos e compilação](qiwi-q2/README.md)
-- [Política de privacidade](qiwi-q2/docs/release/privacy-policy.md)
-- [Licença MIT](LICENSE) e [avisos de terceiros](qiwi-q2/THIRD_PARTY_NOTICES.md)
+- [Código, requisitos e compilação](qiwi-maker/README.md)
+- [Política de privacidade](qiwi-maker/docs/release/privacy-policy.md)
+- [Licença MIT](LICENSE) e [avisos de terceiros](qiwi-maker/THIRD_PARTY_NOTICES.md)
