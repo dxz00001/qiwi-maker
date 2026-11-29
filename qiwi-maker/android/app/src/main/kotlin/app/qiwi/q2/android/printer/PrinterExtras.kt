@@ -24,11 +24,23 @@ import java.util.concurrent.TimeUnit
 
 data class FileThumb(val relativePath: String, val width: Int, val height: Int)
 
+/** Tempo e peso estimados que o fatiador gravou no arquivo da impressora (metadata do Moonraker). */
+data class PrinterFileEstimate(val seconds: Double?, val grams: Double?)
+
 data class ConsoleLine(val message: String, val time: Double?, val isResponse: Boolean)
 
 /** Parsers puros das respostas extras do Moonraker (testados). */
 object ExtrasJson {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+
+    /** `/server/files/metadata` → tempo (`estimated_time`) e peso (`filament_weight_total`); valores inválidos viram null. */
+    fun fileEstimate(text: String): PrinterFileEstimate {
+        val root = runCatching { json.parseToJsonElement(text) as? JsonObject }.getOrNull() ?: return PrinterFileEstimate(null, null)
+        val result = (root["result"] as? JsonObject) ?: root
+        fun read(key: String): Double? =
+            (result[key] as? JsonPrimitive)?.doubleOrNull?.takeIf { it.isFinite() && it >= 0 }
+        return PrinterFileEstimate(read("estimated_time"), read("filament_weight_total"))
+    }
 
     /** `/server/files/metadata` → miniaturas (`thumbnails[].relative_path`). */
     fun thumbnails(text: String): List<FileThumb> {
