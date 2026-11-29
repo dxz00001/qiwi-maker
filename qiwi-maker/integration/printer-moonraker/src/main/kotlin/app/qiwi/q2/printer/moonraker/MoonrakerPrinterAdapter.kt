@@ -571,7 +571,7 @@ class MoonrakerPrinterAdapter(
         }
     }
 
-    private fun mb(bytes: Long) = String.format(java.util.Locale("pt", "BR"), "%.1f MB", bytes / 1_048_576.0)
+    private fun mb(bytes: Long) = String.format(java.util.Locale.forLanguageTag("pt-BR"), "%.1f MB", bytes / 1_048_576.0)
 
     private inline fun <T> runCatchingPrinter(block: () -> T): Result<T> = try {
         Result.success(block())

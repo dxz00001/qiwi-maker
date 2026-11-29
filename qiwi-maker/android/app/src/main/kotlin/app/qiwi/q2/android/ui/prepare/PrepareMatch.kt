@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import app.qiwi.q2.android.printer.BoxChoice
 import app.qiwi.q2.android.printer.BoxRules
 import app.qiwi.q2.android.ui.components.DesignMath
+import app.qiwi.q2.android.ui.components.PrintEstimateText
 import app.qiwi.q2.android.ui.components.SecondaryButton
 import app.qiwi.q2.android.ui.components.SpoolArt
 import app.qiwi.q2.android.ui.components.SpoolArtMath
