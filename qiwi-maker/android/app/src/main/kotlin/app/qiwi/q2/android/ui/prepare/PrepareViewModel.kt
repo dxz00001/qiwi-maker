@@ -119,6 +119,18 @@ data class PrepareUiState(
     /** Suportes automáticos: ligado ⇒ "auto"; desligado ⇒ padrão do perfil (no celular, sem suporte). */
     val supportsAuto: Boolean = false,
     val supportsTouched: Boolean = false,
+    /** Suporte decidido sozinho (projeto ou análise de saliências da malha); null = ainda não decidido. */
+    val supportsDetected: Boolean? = null,
+    /** Preço por kg padrão (bobina sem carretel cadastrado), das configurações. */
+    val defaultPricePerKg: Double? = null,
+    /** Gravar time-lapse nesta impressão (preferência lembrada; padrão ligado, como no QIDI Maker). */
+    val timelapse: Boolean = true,
+    /** Último filamento lido de cada impressora (para mostrar quando ela está desligada). */
+    val lastPrinterFilaments: Map<String, app.qiwi.q2.android.data.settings.LastFilament> = emptyMap(),
+    /** A leitura do Box/bobina da impressora selecionada já terminou (com ou sem resposta). */
+    val boxTried: Boolean = false,
+    /** Aviso curto do time-lapse (ex.: a Q2 não expôs o recurso). */
+    val timelapseNote: String? = null,
     val routeMode: RouteMode = RouteMode.AUTO,
     /** Locais de preparo que responderam como disponíveis na última consulta (estado do seletor). */
     val enginesAvailable: Set<app.qiwi.q2.domain.slicing.EngineLocation> = emptySet(),
@@ -217,7 +229,19 @@ data class PrepareUiState(
 
     /** Pronto para o preparo automático: 3MF só depois de ler placas e sugestões do projeto. */
     val readyForAutoSlice: Boolean
-        get() = canSlice && (model?.format != ModelFormat.THREE_MF || projectInfoLoaded)
+        get() = canSlice && (model?.format != ModelFormat.THREE_MF || projectInfoLoaded) &&
+            // Como no app oficial: primeiro descobre o filamento que está na impressora, depois prepara.
+            (selectedPrinterId == null || boxTried)
+
+    /** O que está na impressora agora (ou o último lido / carretel), para "Combinar meu filamento". */
+    val printerFilament: app.qiwi.q2.android.printer.FilamentNow?
+        get() = app.qiwi.q2.android.printer.FilamentNow.resolve(
+            box, boxChoice, selectedPrinterId?.let { lastPrinterFilaments[it] }, selectedSpool?.material, selectedSpool?.colorHex,
+        )
+
+    /** Preço por kg usado no custo: do carretel escolhido, senão o padrão. */
+    val pricePerKg: Double?
+        get() = selectedSpool?.pricePerKg?.takeIf { it.isFinite() && it >= 0 } ?: defaultPricePerKg
 
     val canSlice: Boolean
         get() = model?.let { it.hasGeometry && it.format in SLICEABLE } == true &&
@@ -310,6 +334,9 @@ class PrepareViewModel(
                         remoteUrl = s.remoteSlicerUrl,
                         phoneEngine = engines.phoneEngineInstalled,
                         allowExperimental = s.allowExperimentalSlicing,
+                        defaultPricePerKg = s.defaultPricePerKg,
+                        timelapse = s.timelapse,
+                        lastPrinterFilaments = s.lastPrinterFilament,
                     )
                 }
                 if (serverChanged || enginesJob == null) refreshEngines()
@@ -374,6 +401,7 @@ class PrepareViewModel(
         snapshotPrinterId = null,
         snapshotError = null,
         box = null,
+        boxTried = false,
         boxLoading = false,
         boxChoice = null,
         boxAck = false,
@@ -673,6 +701,15 @@ class PrepareViewModel(
             }
             if (seq != sliceSeq) return@launch
             val ext = File(path).extension.ifEmpty { if (m.format == ModelFormat.THREE_MF) "3mf" else "stl" }
+            // Suporte automático: o projeto decide; sem decisão no arquivo, a análise de saliências da malha decide.
+            val projectSupports = s.projectHints?.supports
+            val detected = if (s.supportsTouched || projectSupports != null) null else withContext(Dispatchers.IO) {
+                runCatching {
+                    app.qiwi.q2.android.slicing.local.OverhangDetector.analyze(File(path), "x.$ext", s.selectedPlate).needsSupport
+                }.getOrNull()
+            }
+            if (seq != sliceSeq) return@launch
+            updateSlice(seq) { it.copy(supportsDetected = if (s.supportsTouched) s.supportsAuto else projectSupports ?: detected) }
             val request = SliceRequest(
                 jobId = UUID.randomUUID().toString(),
                 modelSha256 = m.sha256.orEmpty(),
@@ -684,7 +721,11 @@ class PrepareViewModel(
                 inputFileName = RemoteFileNames.sanitize(app.qiwi.q2.android.ui.models.CleanTitle.of(m.title, m.author)).removeSuffix(".gcode") + "." + ext,
                 filamentPresets = listOfNotNull(s.selectedFilament),
                 bedType = s.bedType,
-                supports = if (s.supportsTouched) { if (s.supportsAuto) "auto" else "off" } else null,
+                supports = when {
+                    s.supportsTouched -> if (s.supportsAuto) "auto" else "off"
+                    projectSupports == null && detected == true -> "auto"
+                    else -> null
+                },
                 consent = true,
             )
             try {
@@ -734,7 +775,9 @@ class PrepareViewModel(
         val finished = withContext(Dispatchers.IO) {
             plates.map { p ->
                 val f = File(p.gcodePath)
-                if (GcodeFinishing.ensureThumbnail(f, modelFile, p.plateId)) p.copy(sha256 = sha256Of(f)) else p
+                val thumb = GcodeFinishing.ensureThumbnail(f, modelFile, p.plateId)
+                val frames = GcodeFinishing.ensureTimelapseFrames(f)
+                if (thumb || frames) p.copy(sha256 = sha256Of(f)) else p
             }
         }
         if (seq != sliceSeq) return
@@ -1121,12 +1164,36 @@ class PrepareViewModel(
         boxJob?.cancel()
         _state.update { it.copy(boxLoading = true) }
         boxJob = viewModelScope.launch {
-            val st = try { readBox(p) } catch (e: CancellationException) { throw e } catch (e: Throwable) { null }
+            // Impressora desligada não pode segurar o preparo: teto curto e segue com o último lido.
+            val st = try { withTimeoutOrNull(PrepareRules.BOX_READ_TIMEOUT_MS) { readBox(p) } } catch (e: CancellationException) { throw e } catch (e: Throwable) { null }
             _state.update { s ->
                 if (s.selectedPrinterId != p.id) s
-                else s.copy(box = st ?: s.box, boxLoading = false, boxChoice = s.boxChoice?.takeIf { st?.canChoose == true })
+                else s.copy(box = st ?: s.box, boxLoading = false, boxTried = true, boxChoice = s.boxChoice?.takeIf { st?.canChoose == true })
             }
+            app.qiwi.q2.android.printer.FilamentNow.live(st)?.let { now ->
+                runCatching { settings.rememberPrinterFilament(p.id, app.qiwi.q2.android.data.settings.LastFilament(now.type, now.colorHex)) }
+            }
+            matchPrinterFilament()
         }
+    }
+
+    /**
+     * Automático, como no QIDI Maker: se o arquivo não diz o material (STL/OBJ ou 3MF sem filamento),
+     * prepara com o tipo que está na impressora. Escolha do dono nesta tela sempre vence.
+     */
+    private fun matchPrinterFilament() = updateSliceOptions { s ->
+        if (s.userTouchedChoices || !s.canEditSliceOptions || s.slicing != SlicingState.Idle || s.gcode != null) return@updateSliceOptions s
+        if (s.projectHints?.material != null || s.selectedSpool != null) return@updateSliceOptions s
+        val type = app.qiwi.q2.android.printer.BoxRules.baseType(s.printerFilament?.type) ?: return@updateSliceOptions s
+        if (PrepareFlow.materialOf(s.selectedFilament) == type) return@updateSliceOptions s
+        val group = s.filamentGroups.firstOrNull { it.type.equals(type, ignoreCase = true) }
+        s.copy(selectedFilament = group?.let { g -> g.presets.firstOrNull { it.contains("generic", ignoreCase = true) } ?: g.presets.firstOrNull() } ?: type)
+    }
+
+    /** Liga/desliga o time-lapse desta e das próximas impressões. */
+    fun setTimelapse(on: Boolean) {
+        _state.update { it.copy(timelapse = on, timelapseNote = null) }
+        viewModelScope.launch { runCatching { settings.setTimelapse(on) } }
     }
 
     /** Escolhe o slot (ou "Bobina externa") para esta impressão; só vale se a leitura do Box funcionou. */
@@ -1292,6 +1359,18 @@ class PrepareViewModel(
                 if (!requireCurrent(StartStage.CONFIRMING, receipt)) return@launch
                 setFlow { it.copy(remoteName = file.path, remoteSizeBytes = file.sizeBytes) }
                 launch { loadRemoteThumb(p, file.path, flowSeq) }
+                // Time-lapse: liga/desliga a gravação na Q2 antes de iniciar (best-effort, nunca bloqueia a impressão).
+                val lapse = _state.value.timelapse
+                val lapseFail = try {
+                    val r = withTimeoutOrNull(4_000) {
+                        extrasFor(p)?.setTimelapse(lapse) ?: Result.failure(IllegalStateException("sem conexão com a Q2"))
+                    } ?: Result.failure(IllegalStateException("a Q2 demorou a responder"))
+                    r.exceptionOrNull()
+                } catch (e: CancellationException) { throw e } catch (e: Throwable) { e }
+                _state.update {
+                    it.copy(timelapseNote = if (lapse && lapseFail != null) AppText.get("Time-lapse não foi ativado: a Q2 não aceitou o pedido.") else null)
+                }
+                audit.record("TIMELAPSE", p.id, if (lapseFail == null) AppText.get("OK") else "FALHA", "enabled=$lapse")
                 // 3) Início: status novo, política, identidade, aprovação — UM comando
                 setFlow { it.copy(stage = StartStage.STARTING) }
                 val fresh = adapter.snapshotOnce().getOrNull()
@@ -1368,6 +1447,8 @@ object PrepareRules {
     const val SLICE_TIMEOUT_MS = 10 * 60_000L
     const val INSPECT_TIMEOUT_MS = 20_000L
     const val MODEL_TIMEOUT_MS = 15_000L
+    /** Leitura do filamento/Box antes do preparo automático (impressora desligada não segura a tela). */
+    const val BOX_READ_TIMEOUT_MS = 5_000L
 
     /**
      * O que o fatiador PRECISA suportar. Um 3MF com várias placas é preparado UMA placa por vez (a escolhida),

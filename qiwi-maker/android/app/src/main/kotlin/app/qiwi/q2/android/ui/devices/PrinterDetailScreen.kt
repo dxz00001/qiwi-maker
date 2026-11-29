@@ -502,14 +502,30 @@ private fun FilamentTab(vm: PrinterDetailViewModel, p: PrinterEntity) {
     val settings by vm.appSettings.collectAsStateWithLifecycle()
     val spools by vm.spoolList.collectAsStateWithLifecycle()
     var choose by remember { mutableStateOf(false) }
-    val c = QiwiTheme.colors
     val spool = spools.firstOrNull { it.id == settings.printerSpools[p.id] }
     val filament by vm.filament.collectAsStateWithLifecycle()
     LaunchedEffect(p.id) { vm.loadFilament() }
-    NowInPrinterCard(filament, onRefresh = vm::loadFilament)
+    val box by vm.box.collectAsStateWithLifecycle()
+    var editPrice by remember { mutableStateOf(false) }
+    var details by remember { mutableStateOf(false) }
+    val now = app.qiwi.q2.android.printer.FilamentNow.resolve(
+        box, null, settings.lastPrinterFilament[p.id], spool?.material, spool?.colorHex,
+    )
+    val price = spool?.pricePerKg ?: settings.defaultPricePerKg
+    ExternalSpoolCard(
+        now = now,
+        spool = spool,
+        sensor = filament?.sensorLabel,
+        loading = filament == null,
+        pricePerKg = price,
+        onRefresh = vm::loadFilament,
+        onEditPrice = { editPrice = true },
+        onChooseSpool = { choose = true },
+    )
     // Sugestão automática de carretel pelo tipo/cor que a impressora informou.
-    val suggested = filament?.file?.let { f ->
-        app.qiwi.q2.android.printer.FilamentDetect.suggest(spools, { it.material }, { it.colorHex }, f.type, f.colorHex)
+    val suggested = (now?.takeIf { it.source == app.qiwi.q2.android.printer.FilamentNow.Source.LIVE }?.let { it.type to it.colorHex }
+        ?: filament?.file?.let { it.type to it.colorHex })?.let { (type, hex) ->
+        app.qiwi.q2.android.printer.FilamentDetect.suggest(spools, { it.material }, { it.colorHex }, type, hex)
     }?.takeIf { it.id != spool?.id }
     if (suggested != null) {
         QiwiCard {
@@ -517,21 +533,17 @@ private fun FilamentTab(vm: PrinterDetailViewModel, p: PrinterEntity) {
             SecondaryButton(AppText.get("Associar este carretel"), { vm.setSpool(suggested.id) }, Modifier.fillMaxWidth())
         }
     }
-    QiwiCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SpoolDrawing(DesignMath.parseHex(spool?.colorHex) ?: 0xFF3A3F43, Modifier.size(96.dp))
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(AppText.get("Extrusora"), style = MaterialTheme.typography.labelLarge, color = c.textSecondary)
-                Text(spool?.let { "${it.material} ${it.brand}".trim() } ?: AppText.get("Nenhum carretel associado"), style = MaterialTheme.typography.titleMedium)
-                spool?.let { Text(AppText.get("{0} restantes (estimativa)", SpoolRules.grams(it.remainingGrams)), style = MaterialTheme.typography.bodySmall, color = c.textSecondary) }
-            }
-        }
-        SecondaryButton(AppText.get("Editar"), { choose = true }, Modifier.fillMaxWidth(), icon = Icons.Rounded.Edit)
-        Text(
-            AppText.get("O carretel escolhido fica anotado só no QIWI Maker."),
-            style = MaterialTheme.typography.bodySmall,
-            color = c.textSecondary,
+    // Leitura técnica (sensores, variáveis do Box, arquivo de origem) fica recolhida.
+    TextButton(onClick = { details = !details }, modifier = Modifier.heightIn(min = MinTouchTarget)) {
+        Text(if (details) AppText.get("Ocultar detalhes da leitura") else AppText.get("Detalhes da leitura"), color = QiwiTheme.colors.textSecondary)
+    }
+    if (details) NowInPrinterCard(filament, onRefresh = vm::loadFilament)
+    if (editPrice) {
+        SpoolPriceDialog(
+            current = price,
+            target = spool?.let { "${it.material} ${it.brand}".trim() },
+            onSave = { vm.setPricePerKg(it, spool); editPrice = false },
+            onDismiss = { editPrice = false },
         )
     }
     val live by vm.live.collectAsStateWithLifecycle()
@@ -569,16 +581,7 @@ private fun FilamentTab(vm: PrinterDetailViewModel, p: PrinterEntity) {
 /** Desenho de carretel (cor do filamento). */
 @Composable
 fun SpoolDrawing(argb: Long, modifier: Modifier = Modifier) {
-    val c = QiwiTheme.colors
-    Canvas(modifier) {
-        val r = size.minDimension / 2
-        val center = Offset(size.width / 2, size.height / 2)
-        drawCircle(c.neutralContainer, radius = r, center = center)
-        drawCircle(Color(argb), radius = r * 0.82f, center = center)
-        for (i in 1..5) drawCircle(Color(0x22000000), radius = r * (0.82f - i * 0.07f), center = center, style = Stroke(1.5f))
-        drawCircle(c.surfaceRaised, radius = r * 0.32f, center = center)
-        drawCircle(c.neutralContainer, radius = r * 0.14f, center = center)
-    }
+    app.qiwi.q2.android.ui.components.SpoolArt(argb, modifier)
 }
 
 @Composable

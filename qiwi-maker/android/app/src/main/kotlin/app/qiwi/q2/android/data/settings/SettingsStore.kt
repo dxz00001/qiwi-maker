@@ -6,6 +6,7 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
@@ -66,6 +67,12 @@ data class AppSettings(
     val loginMode: String = "ask",
     /** Fontes que o dono ocultou "por hoje": id → até quando (ms). */
     val hiddenSourcesUntil: Map<String, Long> = emptyMap(),
+    /** Preço por kg (R$) da bobina sem carretel cadastrado; usado no custo estimado. */
+    val defaultPricePerKg: Double? = null,
+    /** Gravar time-lapse nas impressões (como no QIDI Maker; padrão ligado). */
+    val timelapse: Boolean = true,
+    /** Último filamento lido de cada impressora (mostrado quando ela está desligada). */
+    val lastPrinterFilament: Map<String, LastFilament> = emptyMap(),
 ) {
     fun hasSlicerConsentFor(url: String?): Boolean = url != null && url == slicerConsentUrl
 }
@@ -106,6 +113,20 @@ class SettingsStore(context: Context) {
     suspend fun hideSourceUntil(id: String, until: Long) = store.edit { p ->
         val m = decodeHidden(p[HIDDEN_SOURCES]).toMutableMap(); m[id] = until
         p[HIDDEN_SOURCES] = m.entries.joinToString(",") { "${it.key}=${it.value}" }
+    }
+
+    suspend fun setDefaultPricePerKg(price: Double?) = store.edit {
+        if (price == null || !price.isFinite() || price < 0 || price > 10_000) it.remove(DEFAULT_PRICE) else it[DEFAULT_PRICE] = price
+    }
+
+    suspend fun setTimelapse(on: Boolean) = store.edit { it[TIMELAPSE] = on }
+
+    /** Lembra o que a impressora informou por último (tipo/cor), para quando ela estiver desligada. */
+    suspend fun rememberPrinterFilament(printerId: String, value: LastFilament) = store.edit {
+        val map = LastFilamentCodec.decode(it[LAST_PRINTER_FILAMENT]).toMutableMap()
+        if (map[printerId] == value) return@edit
+        map[printerId] = value
+        it[LAST_PRINTER_FILAMENT] = LastFilamentCodec.encode(map)
     }
 
     suspend fun setLanOnly(lanOnly: Boolean) = store.edit { it[LAN_ONLY] = lanOnly }
@@ -201,6 +222,9 @@ class SettingsStore(context: Context) {
             printerUnlocks = PrinterUnlockCodec.decode(p[PRINTER_UNLOCKS]),
             profilePhotoPath = p[PROFILE_PHOTO],
             profilePhotoStamp = p[PROFILE_PHOTO_STAMP] ?: 0L,
+            defaultPricePerKg = p[DEFAULT_PRICE]?.takeIf { it.isFinite() && it >= 0 },
+            timelapse = p[TIMELAPSE] ?: true,
+            lastPrinterFilament = LastFilamentCodec.decode(p[LAST_PRINTER_FILAMENT]),
         )
     }
 
@@ -236,6 +260,9 @@ class SettingsStore(context: Context) {
         val PRINTER_UNLOCKS = stringPreferencesKey("printer_unlocks")
         val PROFILE_PHOTO = stringPreferencesKey("profile_photo_path")
         val PROFILE_PHOTO_STAMP = longPreferencesKey("profile_photo_stamp")
+        val DEFAULT_PRICE = doublePreferencesKey("default_price_per_kg")
+        val TIMELAPSE = booleanPreferencesKey("timelapse_enabled")
+        val LAST_PRINTER_FILAMENT = stringPreferencesKey("last_printer_filament")
     }
 }
 
@@ -273,3 +300,4 @@ object PrinterSpoolCodec {
             if (SAFE.matches(k) && SAFE.matches(v)) k to v else null
         }.toMap()
 }
+

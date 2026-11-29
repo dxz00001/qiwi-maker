@@ -35,9 +35,9 @@ class ClosingRoundGuardsTest {
     fun thePrintWorkspaceKeepsItsDestinationAndAdvancedOptions() {
         val sheet = text("$main/ui/prepare/QuickPrintSheet.kt")
         assumeTrue(sheet != null)
-        assertTrue(sheet!!.contains("PrepareDecisions("))
+        assertTrue(sheet!!.contains("MatchFilamentSection("))
+        assertTrue(sheet.contains("PrintToggles("))
         assertTrue(sheet.contains("PrepareMoreOptions("))
-        assertTrue(sheet.contains("FilamentCard("))
         assertTrue(sheet.contains("PrepareDestination("))
         assertTrue(sheet.contains("print_start_button"))
         assertFalse("o botão Mudar opções some", sheet.contains("Mudar opções"))
@@ -47,6 +47,8 @@ class ClosingRoundGuardsTest {
         assertTrue(destination.contains("Tipo de mesa") && destination.contains("QidiProductImage("))
         // A nozzle selector without a matching engine/hardware profile gave a false promise.
         assertFalse(opts.contains("Bico"))
+        // Suportes são automáticos (projeto ou análise da peça), sem interruptor manual.
+        assertFalse(opts.contains("supports_switch"))
     }
 
     /** Causa provada da "tela preta": tema escuro do app + FORCE_DARK_AUTO do WebView; agora fundo branco e sem escurecimento. */

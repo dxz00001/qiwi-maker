@@ -153,13 +153,13 @@ class ScreenshotTest {
         }
         step("11_preparo") {
             compose.onAllNodesWithText("Imprimir na Q2")[0].performClick()
-            waitText("Mais opções")
+            waitText("Opções avançadas")
             compose.onNodeWithTag("print_workspace").assertIsDisplayed()
             screen("11_preparar_para_imprimir")
         }
         step("12_folha_mais_opcoes") {
             // O acordeão está no corpo rolável da tela de preparo.
-            compose.onAllNodesWithText("Mais opções")[0].performScrollTo().performClick()
+            compose.onAllNodesWithText("Opções avançadas")[0].performScrollTo().performClick()
             screen("12_folha_mais_opcoes")
             // Fecha a folha (voltar do sistema) para seguir pelas abas.
             InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)

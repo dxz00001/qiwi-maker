@@ -160,6 +160,20 @@ object MeshInput {
         }
     }
 
+    /**
+     * Passa os triângulos da placa [plateId] (apoiada em Z=0, como no preparo) para [sink], sem gravar nada.
+     * ZIP com vários modelos não é analisado (lança [MeshInputException]).
+     */
+    internal fun <S : TriangleSink> forEachTriangle(input: File, fileName: String?, plateId: Int?, limits: MeshLimits, sink: S): S {
+        checkInput(input, limits)
+        if (kindOf(input, fileName) == Kind.ZIP) throw MeshInputException("zip")
+        return withProject(input, fileName, limits) { p ->
+            val plate = if (plateId == null) p.plates.firstOrNull() else p.plates.firstOrNull { it.id == plateId }
+            assemble(plate ?: throw MeshInputException("plate"), sink)
+            sink
+        }
+    }
+
     /** Copia a miniatura PNG da placa para [dest]. false se não houver. */
     fun extractThumbnail(input: File, plate: PlateInfo, dest: File, maxBytes: Long = 5L * 1024 * 1024): Boolean {
         val entryName = plate.thumbnailEntry?.removePrefix("/") ?: return false

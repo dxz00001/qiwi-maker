@@ -191,7 +191,7 @@ fun QuickPrintSheet(
                     Text(if (state.gcode == null && state.slicing !is SlicingState.Done)
                         AppText.get("Disponível após preparar") else AppText.get("Indisponível"), style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
                 }
-                val price = state.selectedSpool?.pricePerKg?.takeIf { it.isFinite() && it >= 0 }
+                val price = state.pricePerKg
                 val cost = if (grams != null && price != null)
                     CostEstimator.estimate(grams, price).total.takeIf { it.isFinite() } else null
                 if (cost != null) MetricTile(
@@ -210,8 +210,10 @@ fun QuickPrintSheet(
                     onBed = vm::setBedType,
                 )
                 state.currentSnapshot?.let { StatusPill(it.state) }
-                ProjectFilamentList(state)
-                if (sliceable && !flow.visible && receipt == null) PrepareDecisions(state, vm, onOpenFilaments)
+                if (!flow.visible && state.printers.isNotEmpty()) {
+                    MatchFilamentSection(state, vm, enabled = editable && receipt == null, onOpenFilaments = onOpenFilaments)
+                } else ProjectFilamentList(state)
+                if (!flow.visible && receipt == null && state.printers.isNotEmpty()) PrintToggles(state, vm, enabled = editable)
             }
 
             // Versão (perfil do MakerWorld) usada automaticamente, com "trocar" discreto.
@@ -288,7 +290,6 @@ fun QuickPrintSheet(
                 state.gcodeError?.let { WarningBanner(it) }
             }
 
-            if (!flow.visible) FilamentCard(vm, state, enabled = !state.uploading && !state.isSlicing && !state.starting)
             if (m != null && !state.startFlow.visible && state.currentReceipt == null) {
                 PrepareMoreOptions(state, vm, sliceable, onPick = { pickGcode.launch(arrayOf("*/*")) }, onConfigureSlicer = onConfigureServer)
             }

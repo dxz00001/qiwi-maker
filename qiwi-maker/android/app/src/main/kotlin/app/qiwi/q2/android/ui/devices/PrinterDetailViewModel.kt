@@ -109,6 +109,29 @@ class PrinterDetailViewModel(
         viewModelScope.launch { settingsStore.setPrinterSpool(printerId, spoolId) }
     }
 
+    private val spoolRepo = spools
+
+    /**
+     * Preço por kg do filamento na extrusora: grava no carretel associado (se houver) ou como preço
+     * padrão da bobina externa. null apaga. Só no app.
+     */
+    fun setPricePerKg(price: Double?, spool: SpoolEntity?) {
+        viewModelScope.launch {
+            if (spool != null && spoolRepo != null) {
+                runCatching {
+                    spoolRepo.save(spool.id, spool.material, spool.brand, spool.colorHex, spool.initialGrams,
+                        spool.remainingGrams, price, spool.filamentPreset, spool.notes)
+                }
+            } else {
+                settingsStore.setDefaultPricePerKg(price)
+            }
+        }
+    }
+
+    /** Box/bobina externa lidos da Q2 (null = ainda não lido ou sem resposta). */
+    private val _box = MutableStateFlow<app.qiwi.q2.android.printer.BoxState?>(null)
+    val box: StateFlow<app.qiwi.q2.android.printer.BoxState?> = _box.asStateFlow()
+
     private val seen = LastSeenWriter(printers)
     private val retry = MutableStateFlow(0)
 
@@ -474,6 +497,16 @@ class PrinterDetailViewModel(
             }
             val objs = runCatching { c.objects() }.getOrDefault(emptySet())
             _objects.value = objs
+            // Bobina externa / slot em uso, como a Q2 informa; o último lido fica guardado para quando ela desligar.
+            val boxNames = app.qiwi.q2.android.printer.BoxRules.queryNames(objs)
+            val boxState = when {
+                !app.qiwi.q2.android.printer.BoxRules.supported(objs) || boxNames.isEmpty() -> app.qiwi.q2.android.printer.BoxState.NONE
+                else -> runCatching { app.qiwi.q2.android.printer.BoxRules.parse(c.queryObjects(boxNames), objs) }.getOrNull()
+            }
+            if (boxState != null) _box.value = boxState
+            app.qiwi.q2.android.printer.FilamentNow.live(boxState)?.let { now ->
+                runCatching { settingsStore.rememberPrinterFilament(printerId, app.qiwi.q2.android.data.settings.LastFilament(now.type, now.colorHex)) }
+            }
             val names = FilamentDetect.queryNames(objs)
             val q = if (names.isEmpty()) null else runCatching { c.queryObjects(names) }.getOrNull()
             val file = live.value.current?.filename?.takeIf { it.isNotBlank() }

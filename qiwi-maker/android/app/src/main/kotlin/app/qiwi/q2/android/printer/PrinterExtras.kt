@@ -151,6 +151,13 @@ class PrinterExtrasClient(private val endpoint: Endpoint, private val apiKey: St
     /** Parada de emergência: sempre disponível (reduz risco). */
     suspend fun emergencyStop(): Result<Unit> = command("/printer/emergency_stop", emptyMap())
 
+    /**
+     * Liga/desliga a gravação de time-lapse (componente `timelapse` do Moonraker, o mesmo da aba
+     * Timelapse do Fluidd da Q2). Só muda essa preferência; não move nem aquece nada.
+     */
+    suspend fun setTimelapse(enabled: Boolean): Result<Unit> =
+        command("/machine/timelapse/settings", mapOf("enabled" to enabled.toString()))
+
     private suspend fun command(path: String, query: Map<String, String>): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
             commandClient.newCall(req(path, query).post(ByteArray(0).toRequestBody("application/json".toMediaType())).build()).execute().use { r ->

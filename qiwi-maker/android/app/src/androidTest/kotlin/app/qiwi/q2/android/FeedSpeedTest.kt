@@ -145,7 +145,7 @@ class FeedSpeedTest {
         tapAndWait("nav_devices", "Impressora", "tab_explorar_para_impressora", 4_000)
         tapAndWait("nav_me", "Histórico", "tab_impressora_para_eu", 4_000)
         tapAndWait("nav_models", "Seus modelos", "tab_eu_para_explorar", 4_000)
-        // Detalhe do modelo → toque em "Imprimir na Q2" → folha visível ("Mais opções" só existe na folha).
+        // Detalhe do modelo → toque em "Imprimir na Q2" → folha visível ("Opções avançadas" só existe na folha).
         // Se o detalhe não abrir (o cartão pode ainda não estar na tela), mede o pedido direto da folha e registra.
         val card = compose.onAllNodes(androidx.compose.ui.test.hasText("perf-cubo", substring = true, ignoreCase = true))
         var viaTap = false
@@ -157,7 +157,7 @@ class FeedSpeedTest {
         val t = android.os.SystemClock.elapsedRealtime()
         if (viaTap) compose.onAllNodesWithText("Imprimir na Q2")[0].performClick()
         else InstrumentationRegistry.getInstrumentation().runOnMainSync { container.intake.requestQuickPrint(modelId) }
-        val ok = runCatching { compose.waitUntil(15_000) { compose.onAllNodesWithText("Mais opções").fetchSemanticsNodes().isNotEmpty() } }.isSuccess
+        val ok = runCatching { compose.waitUntil(15_000) { compose.onAllNodesWithText("Opções avançadas").fetchSemanticsNodes().isNotEmpty() } }.isSuccess
         val ms = android.os.SystemClock.elapsedRealtime() - t
         perf("print_sheet_open_ms=$ms ok=$ok via_tap=$viaTap")
         assertTrue("a folha levou ${ms}ms (> 15000ms)", ok)

@@ -24,4 +24,7 @@ internal object GcodeFinishing {
     } catch (e: Exception) {
         false
     }
+
+    /** Quadros de time-lapse por camada; ver [TimelapseFrames.ensure]. */
+    fun ensureTimelapseFrames(gcode: File): Boolean = TimelapseFrames.ensure(gcode)
 }

@@ -197,22 +197,16 @@ fun PrepareMoreOptions(state: PrepareUiState, vm: PrepareViewModel, sliceable: B
             Modifier.fillMaxWidth().heightIn(min = 56.dp).pressClickable { open = !open }.padding(horizontal = 16.dp).testTag("more_options"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(AppText.get("Mais opções"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Text(AppText.get("Opções avançadas"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
             Icon(if (open) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown, contentDescription = if (open) AppText.get("Recolher") else AppText.get("Expandir"), tint = c.textSecondary)
         }
         AnimatedVisibility(open, enter = fadeIn(tween(200)) + expandVertically(tween(200)), exit = fadeOut(tween(150)) + shrinkVertically(tween(150))) {
             Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 if (sliceable) {
-                    Row(
-                        Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(QiwiShapes.tile).background(c.surface).border(1.dp, c.border, QiwiShapes.tile)
-                            .clickable { vm.setSupportsAuto(!state.supportsAuto) }.padding(horizontal = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(AppText.get("Suportes"), style = MaterialTheme.typography.titleSmall)
-                            Text(AppText.get("Apoio automático em partes suspensas"), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                        Switch(checked = state.supportsAuto, onCheckedChange = { vm.setSupportsAuto(it) }, modifier = Modifier.testTag("supports_switch"))
+                    // Tudo automático, como nos apps oficiais: suportes e qualidade vêm do arquivo/da análise da peça.
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(SupportText.of(state), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("supports_auto"))
+                        Text(PrepareFlow.processLabel(state), style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Overline(AppText.get("Preparar em"))
