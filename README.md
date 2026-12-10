@@ -1,0 +1,19 @@
+# QIWI Maker para Android
+
+APKs de teste do fatiamento local para a QIDI Q2.
+
+- [QIWI Maker com Orca](QIWI-Maker-Orca-debug.apk), para Android 9 ou superior em ARM64.
+- [QIWI Maker com Kiri](QIWI-Maker-Kiri-debug.apk).
+
+Os cartões das versões exibem o tempo e o consumo do catálogo quando informados. No preparo, os cartões de Tempo e Filamento exibem traços até que os dados do arquivo fatiado estejam disponíveis.
+
+A espessura padrão do topo no Kiri é preservada em camadas finas quando o projeto não define o fechamento. A leitura do G-code aplica o fluxo ao calcular a extrusão e mantém o tempo total quando declarado. O Orca apresenta a confirmação experimental no botão de preparo quando ela é a única pendência do arquivo.
+
+O verificador prefere os totais de comprimento e peso do cabeçalho do QIDI Studio quando esses dados estão disponíveis. A estimativa de cada fatiador continua baseada nos dados do arquivo selecionado.
+
+## Código-fonte
+
+- [Aplicativo e scripts de build](QIWI-Maker-Orca-fonte.zip)
+- [Ponte nativa e receitas do OrcaMicro 2ee65f9](OrcaMicro-2ee65f9-source.tar.gz)
+- [OrcaSlicer eef7710, fonte do motor](https://codeload.github.com/OrcaSlicer/OrcaSlicer/tar.gz/eef7710cb102fdb51a9bcdbd9efd61047f44774a)
+- [SHA-256 dos arquivos](SHA256SUMS.txt)
