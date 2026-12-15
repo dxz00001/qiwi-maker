@@ -1,0 +1,4 @@
+602b3137722f5b5a38b7ae686365112367a3a7e7128430c2bb22797b2e51753d  QIWI-Maker-Kiri-debug.apk
+6505ce20faaf7ae5b7c5ebb151cad5a6a74f74a9decc3ff04481091d26b36869  QIWI-Maker-Orca-debug.apk
+552aa4efc872404cf7c582e63f59fcf17001a8eb741cf693d6c32d36a17167a0  QIWI-Maker-Orca-fonte.zip
+299034b2c82416fc3f5389ffa04b62ed9c76062dd105a31dbec37738715e3888  OrcaMicro-2ee65f9-source.tar.gz
