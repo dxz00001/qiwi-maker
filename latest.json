@@ -1,7 +1,7 @@
 {
   "package": "app.qiwi.q2.debug",
-  "version": "0.3.4",
-  "code": 16,
+  "version": "0.3.5",
+  "code": 17,
   "size": 6340904,
-  "sha256": "4bee2aae1a7d95ec373cc152a2f2ae0cc1f1bfc8af777dcb27fbb82b5630588f"
+  "sha256": "48cb5e71be4b86207bb700258b13346407dc0159c8125341a8f4e9e80d1764bc"
 }
